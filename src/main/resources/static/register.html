@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7928ca">
+    <title>Create Account | ShopEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink:#ff3e91;
+            --purple:#7928ca;
+            --blue:#4263eb;
+            --dark:#171329;
+        }
+
+        * {
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'DM Sans',sans-serif;
+        }
+
+        body {
+            min-height:100vh;
+            display:flex;
+            background:linear-gradient(125deg,#ffe5f1,#e8dcff 55%,#dce8ff);
+        }
+
+        .left-panel {
+            width:50%;
+            background:linear-gradient(135deg,rgba(255,62,145,.8),rgba(121,40,202,.8),rgba(66,99,235,.8)),
+            url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1400') center/cover;
+            color:white;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            padding:65px;
+        }
+
+        .brand {
+            font-size:32px;
+            font-weight:800;
+            letter-spacing:-1px;
+            color:white;
+            text-decoration:none;
+        }
+
+        .left-panel h1 {
+            font-family:'Playfair Display',serif;
+            font-size:clamp(45px,5vw,70px);
+            line-height:1.1;
+            margin-bottom:22px;
+        }
+
+        .left-panel p {
+            color:rgba(255,255,255,.9);
+            font-size:16px;
+            line-height:1.8;
+            max-width:420px;
+        }
+
+        .panel-footer {
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:2px;
+        }
+
+        .right-panel {
+            width:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:35px;
+            background:radial-gradient(circle at 100% 0,#f6eaff,transparent 35%),#fff;
+        }
+
+        .form-box {
+            width:100%;
+            max-width:430px;
+        }
+
+        .mobile-brand {
+            display:none;
+            color:var(--purple);
+            font-size:27px;
+            font-weight:800;
+            text-decoration:none;
+            margin-bottom:25px;
+        }
+
+        .kicker {
+            color:var(--pink);
+            font-size:11px;
+            letter-spacing:2.5px;
+            font-weight:800;
+        }
+
+        .form-box h2 {
+            font-size:34px;
+            color:var(--dark);
+            margin:12px 0 10px;
+            letter-spacing:-1px;
+        }
+
+        .subtitle {
+            color:#82778e;
+            margin-bottom:25px;
+            font-size:14px;
+            line-height:1.7;
+        }
+
+        label {
+            display:block;
+            margin:17px 0 8px;
+            font-size:13px;
+            font-weight:800;
+            color:#40364d;
+        }
+
+        input {
+            width:100%;
+            padding:14px 15px;
+            border:1px solid #e6ddeb;
+            border-radius:12px;
+            font-size:14px;
+            outline:none;
+            background:white;
+            color:var(--dark);
+            transition:.2s;
+        }
+
+        input:focus {
+            border-color:#a66be0;
+            box-shadow:0 0 0 4px rgba(121,40,202,.09);
+        }
+
+        button {
+            width:100%;
+            padding:16px;
+            background:linear-gradient(105deg,var(--pink),var(--purple),var(--blue));
+            color:white;
+            border:none;
+            border-radius:30px;
+            font-size:14px;
+            font-weight:800;
+            cursor:pointer;
+            margin-top:25px;
+            box-shadow:0 12px 25px rgba(121,40,202,.2);
+            transition:.25s;
+        }
+
+        button:hover {
+            transform:translateY(-2px);
+            box-shadow:0 16px 30px rgba(121,40,202,.28);
+        }
+
+        button:disabled {
+            opacity:.6;
+            cursor:wait;
+            transform:none;
+        }
+
+        .message {
+            margin-top:15px;
+            min-height:20px;
+            font-size:13px;
+            text-align:center;
+        }
+
+        .login-link {
+            text-align:center;
+            margin-top:22px;
+            font-size:13px;
+            color:#81758b;
+        }
+
+        .login-link a {
+            color:var(--purple);
+            text-decoration:none;
+            font-weight:800;
+        }
+
+        .back-link {
+            display:block;
+            text-align:center;
+            margin-top:20px;
+            color:var(--purple);
+            font-size:13px;
+            font-weight:800;
+            text-decoration:none;
+        }
+
+        @media(max-width:800px) {
+            body {
+                flex-direction:column;
+                padding:16px;
+            }
+
+            .left-panel {
+                display:none;
+            }
+
+            .right-panel {
+                width:100%;
+                min-height:calc(100vh - 32px);
+                padding:30px 20px;
+            }
+
+            .mobile-brand {
+                display:inline-block;
+            }
+        }
+
+        @media(max-width:480px) {
+            body {
+                padding:0;
+                background:white;
+            }
+
+            .right-panel {
+                min-height:100vh;
+                padding:25px 22px;
+            }
+
+            .form-box h2 {
+                font-size:30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="left-panel">
+
+    <a href="index.html" class="brand">ShopEase ✨</a>
+
+    <div>
+        <h1>Style begins<br>with you.</h1>
+
+        <p>
+            Discover your style, explore new collections
+            and enjoy a shopping experience designed
+            around you. Join the ShopEase family today.
+        </p>
+    </div>
+
+    <div class="panel-footer">
+        YOUR STYLE. YOUR STORY. YOUR SHOPEASE.
+    </div>
+
+</section>
+
+<section class="right-panel">
+
+    <div class="form-box">
+
+        <a href="index.html" class="mobile-brand">ShopEase ✨</a>
+
+        <span class="kicker">JOIN THE SHOPEASE FAMILY</span>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Sign up to start your ShopEase journey.
+        </p>
+
+        <form id="registerForm">
+
+            <label for="fullName">Full Name</label>
+            <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+            >
+
+            <label for="password">Password</label>
+            <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+            >
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+            >
+
+            <button type="submit" id="registerBtn">
+                CREATE ACCOUNT
+            </button>
+
+            <p class="message" id="message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html" id="loginLink">Login</a>
+        </div>
+
+        <a href="index.html" class="back-link">
+            ← Back to shopping
+        </a>
+
+    </div>
+
+</section>
+
+<script>
+
+    // Preserve the requested destination.
+    function getSafeNextPage() {
+
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get("next");
+
+        const allowedPages = [
+            "index.html",
+            "my-orders.html",
+            "checkout.html"
+        ];
+
+        return allowedPages.includes(next) ? next : null;
+    }
+
+    const nextPage = getSafeNextPage();
+
+    // Preserve destination when moving to login.
+    if (nextPage) {
+        document.getElementById("loginLink").href =
+            "login.html?next=" + encodeURIComponent(nextPage);
+    }
+
+    document.getElementById("registerForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const fullName =
+                document.getElementById("fullName").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const message = document.getElementById("message");
+            const button = document.getElementById("registerBtn");
+
+            if (password !== confirmPassword) {
+                message.style.color = "#cc3366";
+                message.textContent = "Passwords do not match.";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "CREATING ACCOUNT...";
+            message.textContent = "";
+
+            try {
+
+                const response = await fetch("/api/auth/register", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fullName: fullName,
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message ||
+                        (typeof result === "string" ? result : "Registration failed.")
+                    );
+                }
+
+                message.style.color = "#16834b";
+                message.textContent =
+                    "Account created successfully! Redirecting to login...";
+
+                document.getElementById("registerForm").reset();
+
+                setTimeout(() => {
+
+                    const loginUrl = nextPage
+                        ? "login.html?next=" + encodeURIComponent(nextPage)
+                        : "login.html";
+
+                    window.location.replace(loginUrl);
+
+                }, 1500);
+
+            } catch (error) {
+
+                message.style.color = "#cc3366";
+                message.textContent = error.message;
+
+                button.disabled = false;
+                button.textContent = "CREATE ACCOUNT";
+            }
+        });
+
+</script>
+
+</body>
+</html>

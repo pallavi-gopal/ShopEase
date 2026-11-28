@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Products</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .products-page {
+            padding: 60px 7%;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0 40px;
+        }
+
+        .filter-buttons button {
+            cursor: pointer;
+            border: none;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #7048c6;
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-info .btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .no-products {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 30px;
+        }
+
+        .offer-banner {
+            margin: 50px 7%;
+            text-align: center;
+        }
+
+        @media(max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+/* Sticky Navigation Bar */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+        
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+
+    <a href="index.html" class="logo">ShopEase ✨</a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <a href="cart.html" class="btn">
+    🛒 Cart (<span id="cartCount">0</span>)
+</a>
+
+</nav>
+
+
+<!-- Products Section -->
+<section class="section products-page">
+
+    <div class="section-heading">
+        <h2>Explore Our Collection 🛍️</h2>
+        <p>Discover styles that make you feel confident and beautiful.</p>
+    </div>
+
+
+    <!-- Search -->
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search your favourite products..."
+            onkeyup="filterProducts()">
+
+    </div>
+
+
+    <!-- Category Filters -->
+    <div class="filter-buttons">
+
+        <button class="btn" onclick="filterCategory('all')">
+            All Products
+        </button>
+
+        <button class="btn" onclick="filterCategory('women')">
+            Women
+        </button>
+
+        <button class="btn" onclick="filterCategory('men')">
+            Men
+        </button>
+
+        <button class="btn" onclick="filterCategory('footwear')">
+            Footwear
+        </button>
+
+        <button class="btn" onclick="filterCategory('accessories')">
+            Accessories
+        </button>
+
+    </div>
+
+
+    <!-- Product Cards -->
+    <div class="product-grid" id="productGrid">
+
+
+        <!-- Product 1 -->
+        <div class="product-card" data-category="women">
+
+            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
+                 alt="Women's Summer Dress">
+
+            <div class="product-info">
+
+                <h3>Elegant Summer Dress</h3>
+
+                <p>Women's Collection</p>
+
+                <div class="price">₹1,499</div>
+
+                <a href="product-details.html?product=dress"
+                   class="btn">
+                    View Product
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Product 2 -->
+        <div class="product-card" data-category="men">
+
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+                 alt="Casual T-Shirt">
+
+            <div class="product-info">
+
+                <h3>Classic Casual T-Shirt</h3>
+
+                <p>Men's Collection</p>
+
+                <div class="price">₹799</div>
+
+                <a href="product-details.html?product=tshirt"
+                   class="btn">
+                    View Product
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Product 3 -->
+        <div class="product-card" data-category="footwear">
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                 alt="Sports Shoes">
+
+            <div class="product-info">
+
+                <h3>Premium Sports Shoes</h3>
+
+                <p>Footwear Collection</p>
+
+                <div class="price">₹2,199</div>
+
+                <a href="product-details.html?product=shoes"
+                   class="btn">
+                    View Product
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Product 4 -->
+        <div class="product-card" data-category="accessories">
+
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+                 alt="Fashion Handbag">
+
+            <div class="product-info">
+
+                <h3>Luxury Fashion Handbag</h3>
+
+                <p>Accessories</p>
+
+                <div class="price">₹1,899</div>
+
+                <a href="product-details.html?product=handbag"
+                   class="btn">
+                    View Product
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Product 5 -->
+        <div class="product-card" data-category="women">
+
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600"
+                 alt="Fashion Outfit">
+
+            <div class="product-info">
+
+                <h3>Trendy Fashion Outfit</h3>
+
+                <p>Women's Collection</p>
+
+                <div class="price">₹1,699</div>
+
+                <a href="product-details.html?product=outfit"
+                   class="btn">
+                    View Product
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Product 6 -->
+        <div class="product-card" data-category="accessories">
+
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+                 alt="Premium Watch">
+
+            <div class="product-info">
+
+                <h3>Premium Classic Watch</h3>
+
+                <p>Accessories</p>
+
+                <div class="price">₹2,499</div>
+
+                <a href="product-details.html?product=watch"
+                   class="btn">
+                    View Product
+                </a>
+
+            </div>
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- Special Offer -->
+<section class="offer-banner">
+
+    <h2>Special Shopping Offer ✨</h2>
+
+    <p>Enjoy 20% OFF on your first purchase!</p>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+
+    <h2>ShopEase ✨</h2>
+
+    <p>Your fashion, your confidence, your style.</p>
+
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script>
+
+    let selectedCategory = "all";
+
+    // Update ShopEase cart count
+    function updateCartCount() {
+
+        let cart = JSON.parse(localStorage.getItem("shopEaseCart")) || [];
+
+        let count = cart.reduce((total, item) => {
+            return total + (Number(item.quantity) || 1);
+        }, 0);
+
+        let countElement = document.getElementById("cartCount");
+
+        if (countElement) {
+            countElement.innerText = count;
+        }
+    }
+
+
+    // Search products
+    function filterProducts() {
+
+        const searchValue =
+            document.getElementById("searchInput").value.toLowerCase();
+
+        const cards =
+            document.querySelectorAll(".product-card");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const name =
+                card.querySelector("h3").innerText.toLowerCase();
+
+            const category =
+                card.getAttribute("data-category");
+
+            const matchesSearch =
+                name.includes(searchValue);
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+
+                card.style.display = "block";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        const oldMessage = document.querySelector(".no-products");
+
+        if (oldMessage) {
+            oldMessage.remove();
+        }
+
+        if (visibleCount === 0) {
+
+            const message = document.createElement("h3");
+
+            message.className = "no-products";
+
+            message.innerText = "No products found!";
+
+            document.getElementById("productGrid")
+                .appendChild(message);
+
+        }
+
+    }
+
+
+    // Filter products by category
+    function filterCategory(category) {
+
+        selectedCategory = category;
+
+        filterProducts();
+
+    }
+
+
+    // Run when Products page opens
+    updateCartCount();
+
+</script>
+
+
+</body>
+</html>

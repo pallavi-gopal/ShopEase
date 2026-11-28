@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Order Confirmation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5ff;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        header h2 {
+            color: #252080;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #222;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .success-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px #ddd;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            background: #e2f9e9;
+            color: #168b43;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            color: #252080;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .order-id {
+            background: #f1efff;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .order-id strong {
+            color: #3026a5;
+            font-size: 20px;
+        }
+
+        h2 {
+            color: #252080;
+            margin: 25px 0 15px;
+        }
+
+        .details {
+            background: #fafaff;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 2;
+        }
+
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #252080;
+        }
+
+        .delivery {
+            background: #eaf8ee;
+            color: #176b37;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .buttons a {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-btn {
+            background: #3026a5;
+            color: white;
+        }
+
+        .shop-btn {
+            background: #eeeaff;
+            color: #3026a5;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        footer {
+            background: #17105e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .success-card {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+        
+/* Sticky Navigation Bar */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+        
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ShopEase ✨</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="success-card" id="confirmationContent">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p class="message">
+            Thank you for shopping with ShopEase.
+            Your order has been received!
+        </p>
+
+        <div class="order-id">
+            <p>Your Order ID</p>
+            <strong id="orderId">Loading...</strong>
+        </div>
+
+        <h2>Customer Details</h2>
+        <div class="details" id="customerDetails"></div>
+
+        <h2>Ordered Products</h2>
+        <div id="orderedProducts"></div>
+
+        <div class="total">
+            <span>Total Amount</span>
+            <span id="orderTotal">₹0</span>
+        </div>
+
+        <div class="delivery">
+            <strong>🎉 Thank you for your order!</strong>
+            <p>We are getting your order ready.</p>
+            <p>We look forward to serving you!</p>
+        </div>
+
+        <div class="buttons">
+            <a href="index.html" class="home-btn">Go to Home</a>
+            <a href="products.html" class="shop-btn">Continue Shopping</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <h2 style="color:white;">ShopEase ✨</h2>
+    <p>Your fashion, your confidence, your style.</p>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+<script>
+    const order = JSON.parse(
+        localStorage.getItem("shopEaseLastOrder")
+    );
+
+    if (!order) {
+        document.getElementById("confirmationContent").innerHTML = `
+            <div class="empty">
+                <h1>No Order Found</h1>
+                <p>Please place an order before viewing this page.</p>
+                <br>
+                <a href="products.html">Continue Shopping</a>
+            </div>
+        `;
+    } else {
+
+        document.getElementById("orderId").innerText =
+            order.orderId;
+
+        document.getElementById("customerDetails").innerHTML = `
+            <p><strong>Name:</strong> ${escapeHTML(order.name)}</p>
+            <p><strong>Email:</strong> ${escapeHTML(order.email)}</p>
+            <p><strong>Phone:</strong> ${escapeHTML(order.phone)}</p>
+            <p><strong>Address:</strong> ${escapeHTML(order.address)}</p>
+            <p><strong>City:</strong> ${escapeHTML(order.city)}</p>
+            <p><strong>PIN Code:</strong> ${escapeHTML(order.pincode)}</p>
+            <p><strong>Payment:</strong> ${escapeHTML(order.payment)}</p>
+        `;
+
+        let total = 0;
+        const products = document.getElementById("orderedProducts");
+
+        order.items.forEach(item => {
+            const quantity = Number(item.quantity) || 1;
+            const price = Number(item.price) || 0;
+            const subtotal = quantity * price;
+
+            total += subtotal;
+
+            const row = document.createElement("div");
+            row.className = "product-row";
+
+            const name = document.createElement("span");
+            name.textContent = item.name + " × " + quantity;
+
+            const amount = document.createElement("strong");
+            amount.textContent = "₹" + subtotal.toLocaleString("en-IN");
+
+            row.append(name, amount);
+            products.appendChild(row);
+        });
+
+        document.getElementById("orderTotal").innerText =
+            "₹" + total.toLocaleString("en-IN");
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+</script>
+
+</body>
+</html>

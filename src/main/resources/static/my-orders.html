@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7928ca">
+    <title>My Orders | ShopEase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink:#ff3e91; --purple:#7928ca; --blue:#4263eb; --dark:#171329; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'DM Sans',sans-serif; color:var(--dark); background:#fff8fc; min-height:100vh; }
+        a { color:inherit; text-decoration:none; }
+        header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(14px); box-shadow:0 5px 25px rgba(50,20,80,.08); }
+        .navbar { max-width:1250px; min-height:78px; margin:auto; padding:12px 5%; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+        .logo { font-size:28px; font-weight:800; letter-spacing:-1.5px; background:linear-gradient(110deg,var(--pink),var(--purple),var(--blue)); -webkit-background-clip:text; color:transparent; }
+        .nav-actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; font-size:13px; font-weight:800; }
+        .nav-actions a:hover { color:var(--pink); }
+        .logout { border:0; border-radius:24px; padding:11px 17px; color:#fff; font:800 12px 'DM Sans',sans-serif; background:linear-gradient(110deg,var(--pink),var(--purple)); cursor:pointer; }
+        .hero { padding:55px 7% 42px; background:radial-gradient(circle at 10% 20%,#ffb3d6 0,transparent 35%),radial-gradient(circle at 90% 0,#b9a8ff 0,transparent 35%),linear-gradient(120deg,#ffe5f1,#e8dcff 60%,#dce8ff); }
+        .hero-inner { max-width:1120px; margin:auto; }
+        .eyebrow { color:#c02b85; font-size:11px; font-weight:800; letter-spacing:2.5px; }
+        h1 { margin:10px 0; font-family:'Playfair Display',serif; font-size:clamp(36px,5vw,58px); letter-spacing:-1.5px; }
+        .hero p { color:#665a75; font-size:15px; }
+        main { max-width:1120px; margin:34px auto 80px; padding:0 22px; }
+        .toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:20px; }
+        .toolbar h2 { font-size:22px; }
+        .count { padding:8px 13px; border-radius:30px; color:var(--purple); background:#f1e2ff; font-size:12px; font-weight:800; }
+        #ordersList { display:grid; gap:18px; }
+        .order-card { overflow:hidden; border:1px solid #eee3f3; border-radius:22px; background:#fff; box-shadow:0 10px 30px rgba(70,35,100,.06); }
+        .order-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:19px 22px; background:linear-gradient(100deg,#fff5fb,#f6f0ff); border-bottom:1px solid #f0e7f4; }
+        .order-number { font-weight:800; font-size:15px; }
+        .order-date { margin-top:5px; color:#877b91; font-size:12px; }
+        .status { display:inline-flex; align-items:center; border-radius:20px; padding:8px 13px; font-size:11px; font-weight:800; letter-spacing:.5px; }
+        .status-placed { color:#9a6500; background:#fff3ce; }
+        .status-shipped { color:#2858b8; background:#e5efff; }
+        .status-delivered { color:#16834b; background:#e1f7e9; }
+        .status-cancelled { color:#b52d55; background:#ffe5ec; }
+        .order-body { padding:20px 22px; display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; }
+        .items { display:grid; gap:9px; color:#564c61; font-size:13px; }
+        .item-line { display:flex; flex-wrap:wrap; gap:6px; }
+        .item-line strong { color:#21172e; }
+        .order-total { text-align:right; white-space:nowrap; }
+        .order-total small { display:block; color:#92869a; font-size:11px; }
+        .order-total strong { display:block; margin-top:4px; font-size:22px; }
+        .order-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 22px; border-top:1px solid #f0e7f4; }
+        .payment { color:#81758b; font-size:12px; }
+        .track-link { color:var(--purple); font-size:12px; font-weight:800; }
+        .empty, .error, .loading { padding:42px 24px; border:1px dashed #ddc9ed; border-radius:22px; background:#fff; text-align:center; }
+        .empty h3 { margin-bottom:8px; font-size:22px; }
+        .empty p,.loading,.error { color:#82778e; line-height:1.7; }
+        .shop-btn { display:inline-block; margin-top:18px; padding:13px 22px; color:#fff; border-radius:30px; background:linear-gradient(110deg,var(--pink),var(--purple)); font-weight:800; font-size:13px; }
+        footer { padding:25px; color:#fff; background:#211438; text-align:center; font-size:12px; }
+        @media(max-width:650px) { .navbar { justify-content:center; } .nav-actions { justify-content:center; gap:13px; } .hero { padding:40px 6%; text-align:center; } .order-body { grid-template-columns:1fr; } .order-total { text-align:left; } .order-foot { align-items:flex-start; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a class="logo" href="index.html">ShopEase ✨</a>
+            <nav class="nav-actions">
+                <a href="index.html">Home</a>
+                <a href="products.html">Collections</a>
+                <a href="track-order.html">Track Order</a>
+                <button class="logout" type="button" onclick="logoutCustomer()">Logout</button>
+            </nav>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="eyebrow">YOUR SHOPPING JOURNEY</span>
+            <h1>My Orders</h1>
+            <p id="welcomeText">All your ShopEase purchases, together in one place.</p>
+        </div>
+    </section>
+    <main>
+        <div class="toolbar">
+            <h2>Order history</h2>
+            <span class="count" id="orderCount">Loading orders...</span>
+        </div>
+        <section id="ordersList" aria-live="polite">
+            <div class="loading">Loading your orders...</div>
+        </section>
+    </main>
+    <footer>© 2026 ShopEase. All Rights Reserved. Made with ❤️</footer>
+    <script>
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, ch => ({
+                "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+            }[ch]));
+        }
+        function currency(value) {
+            return "₹" + Number(value || 0).toLocaleString("en-IN");
+        }
+        function formatDate(value) {
+            if (!value) return "Date unavailable";
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString("en-IN");
+        }
+        function statusClass(status) {
+            return "status-" + String(status || "placed").toLowerCase();
+        }
+        function renderOrders(orders) {
+            const container = document.getElementById("ordersList");
+            document.getElementById("orderCount").textContent = orders.length + (orders.length === 1 ? " order" : " orders");
+            if (!orders.length) {
+                container.innerHTML = '<div class="empty"><h3>No orders yet</h3><p>Your purchases will appear here after you place an order.</p><a class="shop-btn" href="products.html">Explore Collections</a></div>';
+                return;
+            }
+            container.innerHTML = orders.map(order => {
+                const items = Array.isArray(order.items) ? order.items : [];
+                const itemMarkup = items.length ? items.map(item => {
+                    const options = [item.size, item.color].filter(Boolean).join(" · ");
+                    return '<div class="item-line"><strong>' + escapeHTML(item.productName || "Product") + '</strong><span>× ' + Number(item.quantity || 1) + '</span>' + (options ? '<span>· ' + escapeHTML(options) + '</span>' : '') + '</div>';
+                }).join("") : '<div class="item-line">Order items unavailable</div>';
+                const status = String(order.status || "PLACED").toUpperCase();
+                const trackUrl = "track-order.html?orderNumber=" + encodeURIComponent(order.orderNumber || "");
+                return '<article class="order-card">' +
+                    '<div class="order-head"><div><div class="order-number">' + escapeHTML(order.orderNumber || ("Order #" + order.id)) + '</div><div class="order-date">' + escapeHTML(formatDate(order.orderDate)) + '</div></div><span class="status ' + statusClass(status) + '">' + escapeHTML(status) + '</span></div>' +
+                    '<div class="order-body"><div class="items">' + itemMarkup + '</div><div class="order-total"><small>ORDER TOTAL</small><strong>' + currency(order.totalAmount) + '</strong></div></div>' +
+                    '<div class="order-foot"><span class="payment">Payment: ' + escapeHTML(order.paymentMethod || "Not specified") + '</span><a class="track-link" href="' + trackUrl + '">Track this order →</a></div>' +
+                    '</article>';
+            }).join("");
+        }
+        async function loadMyOrders() {
+            const list = document.getElementById("ordersList");
+            try {
+                const [accountResponse, ordersResponse] = await Promise.all([
+                    fetch("/api/auth/me", { credentials: "same-origin" }),
+                    fetch("/api/orders/my", { credentials: "same-origin" })
+                ]);
+                if (accountResponse.status === 401 || ordersResponse.status === 401 || accountResponse.status === 403 || ordersResponse.status === 403) {
+                    window.location.replace("login.html?next=my-orders.html");
+                    return;
+                }
+                if (!accountResponse.ok) throw new Error("Could not verify your account.");
+                if (!ordersResponse.ok) throw new Error("Could not load your orders. Please refresh the page.");
+                const account = await accountResponse.json();
+                if (account.role !== "CUSTOMER") {
+                    window.location.replace("admin-products.html");
+                    return;
+                }
+                document.getElementById("welcomeText").textContent = "Welcome, " + (account.fullName || "ShopEase customer") + ". Here are your purchases.";
+                const orders = await ordersResponse.json();
+                renderOrders(Array.isArray(orders) ? orders : []);
+            } catch (error) {
+                list.innerHTML = '<div class="error">' + escapeHTML(error.message) + '</div>';
+                document.getElementById("orderCount").textContent = "Unavailable";
+            }
+        }
+        async function logoutCustomer() {
+            try {
+                const response = await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+                if (!response.ok) throw new Error("Logout failed. Please try again.");
+                window.location.replace("index.html");
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+        loadMyOrders();
+    </script>
+</body>
+</html>

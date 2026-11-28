@@ -1,0 +1,19 @@
+
+package com.shopease.shopease.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.shopease.shopease.entity.AppUser;
+
+public interface AppUserRepository extends JpaRepository<AppUser, Long> {
+
+    Optional<AppUser> findByEmail(String email);
+
+    Optional<AppUser> findByEmailIgnoreCase(String email);
+
+    boolean existsByEmail(String email);
+
+    boolean existsByEmailIgnoreCase(String email);
+}

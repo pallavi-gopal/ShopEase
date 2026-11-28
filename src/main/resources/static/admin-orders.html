@@ -1,0 +1,1089 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Admin Orders</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff3e91;
+            --purple: #7928ca;
+            --blue: #4263eb;
+            --dark: #171329;
+            --muted: #77758b;
+            --light: #fff8fc;
+            --border: #f0dff4;
+            --gradient: linear-gradient(110deg,#ff3e91,#7928ca);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            min-height: 88px;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 20px #28103a0b;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--gradient);
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .admin-label {
+            color: var(--purple);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* PROFILE */
+
+        .profile-container {
+            position: relative;
+        }
+
+        .profile-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            border-radius: 35px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            gap: 3px;
+        }
+
+        .profile-info strong {
+            font-size: 13px;
+        }
+
+        .profile-info small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .dropdown-arrow {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 58px;
+            width: 220px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 12px 35px #28103a18;
+            z-index: 500;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .dropdown-header {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .dropdown-header strong {
+            display: block;
+        }
+
+        .dropdown-header small {
+            color: var(--muted);
+            display: block;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            background: #fff0f5;
+            color: #d52b65;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .logout-btn:hover {
+            background: #ffe0eb;
+        }
+
+        /* ADMIN NAVIGATION */
+
+        .admin-nav {
+            background: white;
+            padding: 13px 5%;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-top: 1px solid #f7edf7;
+            flex-wrap: wrap;
+        }
+
+        .admin-nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 11px 18px;
+            border-radius: 30px;
+            transition: .25s;
+        }
+
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            color: white;
+            background: var(--gradient);
+            box-shadow: 0 5px 15px #c13caa30;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 55px 9%;
+            background: linear-gradient(110deg,#ffc1df,#e8d5ff 55%,#c9c1ff);
+        }
+
+        .eyebrow {
+            color: #c3287c;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(38px,5vw,60px);
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #68617e;
+            font-size: 16px;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 42px 25px 65px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2,
+        .orders-card h2 {
+            font-size: 25px;
+            color: var(--dark);
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .refresh-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 13px 21px;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px #c13caa25;
+            transition: .25s;
+        }
+
+        .refresh-btn:hover,
+        .details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px #7928ca30;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 27px;
+            border: 1px solid var(--border);
+            border-radius: 23px;
+            box-shadow: 0 7px 25px #30113d08;
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px #7928ca12;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: #f5e8ff;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            color: var(--purple);
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        /* ORDERS CARD */
+
+        .orders-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 7px 25px #30113d08;
+        }
+
+        .orders-card h2 {
+            margin-bottom: 23px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 13px 16px;
+            border: 1px solid #e8dce9;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        .filters input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .filters select {
+            min-width: 175px;
+        }
+
+        .filters input:focus,
+        .filters select:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px #7928ca12;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px 13px;
+            border-bottom: 1px solid #f0eaf1;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f5efff;
+            color: var(--purple);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #fffaff;
+        }
+
+        .status-select {
+            padding: 9px 10px;
+            border: 1px solid #e6d9ed;
+            border-radius: 10px;
+            background: white;
+            color: var(--purple);
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .details-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 9px 17px;
+            border-radius: 22px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .message {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted);
+        }
+
+        /* ORDER DETAILS MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #171329a8;
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 680px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: 23px;
+            box-shadow: 0 20px 60px #0003;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 23px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: 27px;
+        }
+
+        .close-btn {
+            border: none;
+            background: #f5e8ff;
+            color: var(--purple);
+            font-size: 25px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+        }
+
+        .detail-section {
+            margin-bottom: 24px;
+        }
+
+        .detail-section h3 {
+            color: var(--purple);
+            margin-bottom: 13px;
+            font-size: 17px;
+        }
+
+        .detail-section p {
+            margin: 9px 0;
+            color: #666176;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        .product-row {
+            background: #fff7fc;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 14px;
+            margin: 10px 0;
+        }
+
+        .product-row strong {
+            color: var(--dark);
+        }
+
+        footer {
+            background: #211437;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width:800px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 40px 6%;
+            }
+
+            .container {
+                padding: 30px 16px 45px;
+            }
+
+            .orders-card {
+                padding: 19px;
+            }
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 14px 18px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .admin-nav {
+                padding: 12px;
+                gap: 5px;
+            }
+
+            .admin-nav a {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .page-heading h2 {
+                font-size: 22px;
+            }
+
+            .refresh-btn {
+                width: 100%;
+            }
+
+            .filters input,
+            .filters select {
+                width: 100%;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ShopEase <span>✦</span></div>
+
+    <div class="header-right">
+        <span class="admin-label">Administrator Panel</span>
+
+        <div class="profile-container">
+            <button class="profile-button" id="profileButton"
+                    type="button" aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <span class="profile-icon">👤</span>
+
+                <span class="profile-info">
+                    <strong>ShopEase Admin</strong>
+                    <small>Store Administrator</small>
+                </span>
+
+                <span class="dropdown-arrow">▼</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="dropdown-header">
+                    <strong>ShopEase Admin</strong>
+                    <small>Administrator Account</small>
+                </div>
+
+                <button class="logout-btn" type="button"
+                        onclick="logoutAdmin()">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="admin-nav">
+    <a href="admin-orders.html" class="active">📦 Orders</a>
+    <a href="admin-products.html">🛍️ Products</a>
+    <a href="index.html">🏠 Visit Store</a>
+</nav>
+
+<section class="hero">
+    <div class="eyebrow">SHOPEASE STORE ADMINISTRATION</div>
+    <h1>Orders Dashboard</h1>
+    <p>Manage customer purchases, track deliveries and monitor your store orders.</p>
+</section>
+
+<main class="container">
+
+    <div class="page-heading">
+        <div>
+            <h2>Store Overview</h2>
+            <p>Monitor your ShopEase order activity.</p>
+        </div>
+
+        <button class="refresh-btn" onclick="loadOrders()">
+            ↻ Refresh Orders
+        </button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <p>Total Orders</p>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✨</div>
+            <p>Total Revenue</p>
+            <h2 id="totalRevenue">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🚚</div>
+            <p>Placed Orders</p>
+            <h2 id="placedOrders">0</h2>
+        </div>
+
+    </div>
+
+    <div class="orders-card">
+
+        <h2>All Customer Orders</h2>
+
+        <div class="filters">
+            <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search by order number or customer..."
+                    oninput="filterOrders()">
+
+            <select id="statusFilter" onchange="filterOrders()">
+                <option value="ALL">All Statuses</option>
+                <option value="PLACED">Placed</option>
+                <option value="SHIPPED">Shipped</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Number</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="ordersTable">
+                <tr>
+                    <td colspan="8" class="message">Loading orders...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</main>
+
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Order Details</h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <div id="orderDetails"></div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 ShopEase. All Rights Reserved. Made with 💗</p>
+</footer>
+
+<script>
+    // ADMIN PROFILE DROPDOWN
+
+    const profileButton = document.getElementById("profileButton");
+    const profileDropdown = document.getElementById("profileDropdown");
+
+    profileButton.addEventListener("click", function(event) {
+        event.stopPropagation();
+
+        profileDropdown.classList.toggle("show");
+
+        profileButton.setAttribute(
+            "aria-expanded",
+            profileDropdown.classList.contains("show")
+        );
+    });
+
+    document.addEventListener("click", function(event) {
+        if (!event.target.closest(".profile-container")) {
+            profileDropdown.classList.remove("show");
+            profileButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    // ADMIN LOGOUT
+
+    async function logoutAdmin() {
+        const confirmLogout = confirm("Are you sure you want to logout?");
+
+        if (!confirmLogout) return;
+
+        try {
+            const response = await fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                throw new Error("Logout failed. Please try again.");
+            }
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    // ORDER MANAGEMENT
+
+    let allOrders = [];
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    function formatCurrency(value) {
+        return "₹" + Number(value || 0).toLocaleString("en-IN");
+    }
+
+    function formatDate(value) {
+        if (!value) return "-";
+
+        const date = new Date(value);
+
+        return isNaN(date.getTime())
+            ? "-"
+            : date.toLocaleString("en-IN");
+    }
+
+    // LOAD ORDERS
+
+    async function loadOrders() {
+        const table = document.getElementById("ordersTable");
+
+        table.innerHTML = `
+        <tr>
+            <td colspan="8" class="message">Loading orders...</td>
+        </tr>
+    `;
+
+        try {
+            const response = await fetch("/api/orders", {
+                credentials: "same-origin"
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to fetch orders.");
+            }
+
+            allOrders = await response.json();
+
+            updateStatistics();
+            filterOrders();
+
+        } catch (error) {
+            console.error("Dashboard Error:", error);
+
+            table.innerHTML = `
+            <tr>
+                <td colspan="8" class="message">
+                    Unable to load orders. Please check whether ShopEase backend is running.
+                </td>
+            </tr>
+        `;
+        }
+    }
+
+    // UPDATE STATISTICS
+
+    function updateStatistics() {
+        document.getElementById("totalOrders").innerText = allOrders.length;
+
+        const revenue = allOrders.reduce((sum, order) => {
+            return sum + Number(order.totalAmount || 0);
+        }, 0);
+
+        document.getElementById("totalRevenue").innerText =
+            formatCurrency(revenue);
+
+        const placed = allOrders.filter(order => {
+            return order.status === "PLACED";
+        }).length;
+
+        document.getElementById("placedOrders").innerText = placed;
+    }
+
+    // SEARCH AND FILTER
+
+    function filterOrders() {
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase().trim();
+
+        const status = document.getElementById("statusFilter").value;
+
+        const filteredOrders = allOrders.filter(order => {
+            const customerName = order.customer?.fullName || "";
+
+            const matchesSearch =
+                String(order.orderNumber || "").toLowerCase().includes(search) ||
+                customerName.toLowerCase().includes(search);
+
+            const matchesStatus =
+                status === "ALL" || order.status === status;
+
+            return matchesSearch && matchesStatus;
+        });
+
+        displayOrders(filteredOrders);
+    }
+
+    // DISPLAY ORDERS
+
+    function displayOrders(orders) {
+        const table = document.getElementById("ordersTable");
+
+        if (orders.length === 0) {
+            table.innerHTML = `
+            <tr>
+                <td colspan="8" class="message">No orders found.</td>
+            </tr>
+        `;
+            return;
+        }
+
+        table.innerHTML = orders.map(order => {
+            const customerName = order.customer?.fullName || "Unknown";
+
+            return `
+            <tr>
+                <td>${escapeHTML(order.id)}</td>
+                <td>${escapeHTML(order.orderNumber)}</td>
+                <td>${escapeHTML(customerName)}</td>
+                <td>${escapeHTML(formatDate(order.orderDate))}</td>
+                <td>${formatCurrency(order.totalAmount)}</td>
+                <td>${escapeHTML(order.paymentMethod)}</td>
+
+                <td>
+                    <select class="status-select"
+                        onchange="updateOrderStatus(${Number(order.id)}, this.value)">
+
+                        <option value="PLACED"
+                            ${order.status === "PLACED" ? "selected" : ""}>
+                            PLACED
+                        </option>
+
+                        <option value="SHIPPED"
+                            ${order.status === "SHIPPED" ? "selected" : ""}>
+                            SHIPPED
+                        </option>
+
+                        <option value="DELIVERED"
+                            ${order.status === "DELIVERED" ? "selected" : ""}>
+                            DELIVERED
+                        </option>
+
+                        <option value="CANCELLED"
+                            ${order.status === "CANCELLED" ? "selected" : ""}>
+                            CANCELLED
+                        </option>
+                    </select>
+                </td>
+
+                <td>
+                    <button class="details-btn"
+                        onclick="showOrderDetails(${Number(order.id)})">
+                        View
+                    </button>
+                </td>
+            </tr>
+        `;
+        }).join("");
+    }
+
+    // SHOW ORDER DETAILS
+
+    function showOrderDetails(id) {
+        const order = allOrders.find(item => item.id === id);
+
+        if (!order) return;
+
+        const customer = order.customer || {};
+        const items = order.items || [];
+
+        let productsHTML = "";
+
+        if (items.length === 0) {
+            productsHTML = "<p>No product details available for this order.</p>";
+        } else {
+            productsHTML = items.map(item => {
+                const subtotal =
+                    Number(item.price || 0) * Number(item.quantity || 1);
+
+                return `
+                <div class="product-row">
+                    <strong>${escapeHTML(item.productName)}</strong>
+                    <p>Price: ${formatCurrency(item.price)}</p>
+                    <p>Quantity: ${escapeHTML(item.quantity)}</p>
+                    <p>Size: ${escapeHTML(item.size || "-")}</p>
+                    <p>Color: ${escapeHTML(item.color || "-")}</p>
+                    <p>Subtotal: ${formatCurrency(subtotal)}</p>
+                </div>
+            `;
+            }).join("");
+        }
+
+        document.getElementById("orderDetails").innerHTML = `
+        <div class="detail-section">
+            <h3>📦 Order Information</h3>
+            <p><strong>Order Number:</strong> ${escapeHTML(order.orderNumber)}</p>
+            <p><strong>Order Date:</strong> ${escapeHTML(formatDate(order.orderDate))}</p>
+            <p><strong>Status:</strong> ${escapeHTML(order.status)}</p>
+            <p><strong>Payment:</strong> ${escapeHTML(order.paymentMethod)}</p>
+            <p><strong>Total:</strong> ${formatCurrency(order.totalAmount)}</p>
+        </div>
+
+        <div class="detail-section">
+            <h3>👤 Customer Information</h3>
+            <p><strong>Name:</strong> ${escapeHTML(customer.fullName)}</p>
+            <p><strong>Email:</strong> ${escapeHTML(customer.email)}</p>
+            <p><strong>Phone:</strong> ${escapeHTML(customer.phone)}</p>
+            <p><strong>Address:</strong> ${escapeHTML(customer.address)}</p>
+            <p><strong>City:</strong> ${escapeHTML(customer.city)}</p>
+            <p><strong>PIN Code:</strong> ${escapeHTML(customer.pinCode)}</p>
+        </div>
+
+        <div class="detail-section">
+            <h3>🛍️ Products Ordered</h3>
+            ${productsHTML}
+        </div>
+    `;
+
+        document.getElementById("orderModal").style.display = "flex";
+    }
+
+    // CLOSE MODAL
+
+    function closeModal() {
+        document.getElementById("orderModal").style.display = "none";
+    }
+
+    document.getElementById("orderModal").addEventListener("click", function(event) {
+        if (event.target === this) {
+            closeModal();
+        }
+    });
+
+    // UPDATE ORDER STATUS
+
+    async function updateOrderStatus(orderId, newStatus) {
+        try {
+            const response = await fetch(`/api/orders/${orderId}/status`, {
+                method: "PUT",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            });
+
+            if (response.status === 401 || response.status === 403) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to update order status.");
+            }
+
+            const updatedOrder = await response.json();
+
+            const index = allOrders.findIndex(order => order.id === orderId);
+
+            if (index !== -1) {
+                allOrders[index] = updatedOrder;
+            }
+
+            updateStatistics();
+            filterOrders();
+
+            alert("Order status updated successfully!");
+
+        } catch (error) {
+            console.error("Status Update Error:", error);
+            alert("Unable to update status. Please try again.");
+            loadOrders();
+        }
+    }
+
+    // INITIAL LOAD
+
+    loadOrders();
+
+</script>
+
+</body>
+</html>

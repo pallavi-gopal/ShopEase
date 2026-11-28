@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ShopEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff3e91;
+            --purple: #7928ca;
+            --blue: #4263eb;
+            --dark: #171329;
+            --light: #fff8fc;
+            --muted: #77718c;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(50,20,80,0.06);
+        }
+
+        nav {
+            max-width: 1450px;
+            margin: auto;
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(100deg, var(--pink), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+            transform: translateY(-2px);
+        }
+
+        .cart-link {
+            padding: 11px 18px;
+            border-radius: 30px;
+            background: linear-gradient(110deg, var(--pink), var(--purple));
+            color: white !important;
+        }
+
+        /* Hero */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 85px 7%;
+            background: linear-gradient(
+                    115deg,
+                    #ffc5e1 0%,
+                    #eed4fa 48%,
+                    #c7c5ff 100%
+            );
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            right: 8%;
+            top: -140px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            right: 30%;
+            bottom: -150px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: #c21c7b;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 7vw, 82px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(100deg, var(--pink), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 620px;
+            color: #625674;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* Moving strip */
+
+        .ticker {
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 15px 0;
+            color: white;
+            background: linear-gradient(100deg, var(--pink), var(--purple), var(--blue));
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: tickerMove 22s linear infinite;
+        }
+
+        .ticker-content span {
+            margin: 0 35px;
+        }
+
+        @keyframes tickerMove {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Main layout */
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 75px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 35px;
+            align-items: stretch;
+        }
+
+        /* Contact information */
+
+        .contact-info {
+            padding: 45px 35px;
+            border-radius: 28px;
+            color: white;
+            background: linear-gradient(
+                    145deg,
+                    #21133e,
+                    #5626a8 65%,
+                    #8135c9
+            );
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(80,30,140,0.18);
+        }
+
+        .contact-info::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            right: -100px;
+            bottom: -100px;
+            box-shadow: 0 0 0 30px rgba(255,255,255,0.04),
+            0 0 0 60px rgba(255,255,255,0.03);
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: #e2d6f6;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin: 28px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.16);
+            font-size: 22px;
+        }
+
+        .info-item h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: #e0d3f5;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .info-note {
+            margin-top: 45px;
+            padding: 18px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.12);
+            color: #f3eaff;
+            font-size: 13px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact form */
+
+        .contact-form-card {
+            padding: 45px;
+            border-radius: 28px;
+            background: white;
+            border: 1px solid #f0dff3;
+            box-shadow: 0 15px 45px rgba(65,30,100,0.07);
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .form-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            margin-bottom: 12px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 19px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #38304c;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px 17px;
+            border: 1px solid #e8ddea;
+            border-radius: 13px;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--dark);
+            background: #fffaff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(121,40,202,0.09);
+            background: white;
+        }
+
+        .contact-form textarea {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            padding: 17px;
+            border: none;
+            border-radius: 35px;
+            color: white;
+            background: linear-gradient(100deg, var(--pink), var(--purple), var(--blue));
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(121,40,202,0.2);
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(121,40,202,0.3);
+        }
+
+        /* Footer */
+
+        footer {
+            background: #211437;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #ff65ad;
+        }
+
+        /* Animations */
+
+        .contact-info,
+        .contact-form-card {
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .contact-form-card {
+            animation-delay: 0.15s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                margin: 45px auto;
+                max-width: 650px;
+            }
+
+            .hero {
+                padding: 65px 7%;
+            }
+
+            .contact-info {
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                padding: 17px 15px;
+            }
+
+            .logo {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px 18px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 55px 22px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .contact-container {
+                padding: 0 15px;
+                margin: 35px auto;
+                gap: 22px;
+            }
+
+            .contact-info,
+            .contact-form-card {
+                padding: 27px 22px;
+                border-radius: 20px;
+            }
+
+            .contact-info h2,
+            .form-heading h2 {
+                font-size: 30px;
+            }
+
+            .info-item {
+                margin: 23px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <nav>
+        <a href="index.html" class="logo">ShopEase ✦</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </a>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">WE ARE HERE FOR YOU</div>
+        <h1>Let's Start a <span>Conversation.</span></h1>
+        <p>
+            Questions about your favourite styles or your shopping experience?
+            We'd love to hear from you. Your happiness is our priority!
+        </p>
+    </div>
+</section>
+
+<!-- Moving strip -->
+<div class="ticker">
+    <div class="ticker-content">
+        <span>✦ WE LOVE HEARING FROM YOU</span>
+        <span>✦ YOUR STYLE MATTERS</span>
+        <span>✦ SHOP WITH CONFIDENCE</span>
+        <span>✦ WE ARE HERE TO HELP</span>
+        <span>✦ WE LOVE HEARING FROM YOU</span>
+        <span>✦ YOUR STYLE MATTERS</span>
+        <span>✦ SHOP WITH CONFIDENCE</span>
+        <span>✦ WE ARE HERE TO HELP</span>
+    </div>
+</div>
+
+<!-- Contact section -->
+<main class="contact-container">
+
+    <!-- Contact information -->
+    <section class="contact-info">
+        <h2>Get in Touch 💜</h2>
+
+        <p>
+            Have a question, need shopping assistance, or want to share
+            feedback? Send us a message. We're happy to help!
+        </p>
+
+        <div class="info-item">
+            <div class="info-icon">💌</div>
+            <div>
+                <h3>Email Support</h3>
+                <p>support@shopease.com</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">🛍️</div>
+            <div>
+                <h3>Shopping Assistance</h3>
+                <p>Product and order-related queries</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-icon">💬</div>
+            <div>
+                <h3>Customer Support</h3>
+                <p>We're happy to hear your feedback</p>
+            </div>
+        </div>
+
+        <div class="info-note">
+            ✨ Your feedback helps us make ShopEase better.
+            Fill in the form and send us your message!
+        </div>
+    </section>
+
+    <!-- Contact form -->
+    <section class="contact-form-card">
+
+        <div class="form-heading">
+            <div class="eyebrow">DROP US A MESSAGE</div>
+            <h2>Send Us a Message 💌</h2>
+            <p>
+                Fill out the details below and let us know how we can help.
+            </p>
+        </div>
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input
+                        type="text"
+                        id="subject"
+                        placeholder="What is your message about?"
+                        required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        required></textarea>
+            </div>
+
+            <button type="submit">Send Message ✨ →</button>
+
+        </form>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    © 2026 ShopEase. All Rights Reserved. Made with <span>❤️</span>
+</footer>
+
+<script>
+    // Contact form submission
+    function sendMessage(event) {
+        event.preventDefault();
+
+        alert(
+            "Thank you for contacting ShopEase! " +
+            "Your message has been received in this demo."
+        );
+
+        event.target.reset();
+    }
+
+    // Update cart count
+    function updateCartCount() {
+        let cart = [];
+
+        try {
+            cart = JSON.parse(
+                localStorage.getItem("shopEaseCart")
+            ) || [];
+        } catch (error) {
+            cart = [];
+        }
+
+        let count = cart.reduce((total, item) => {
+            return total + (Number(item.quantity) || 1);
+        }, 0);
+
+        const countElement =
+            document.getElementById("cartCount");
+
+        if (countElement) {
+            countElement.innerText = count;
+        }
+    }
+
+    // Run when Contact page opens
+    updateCartCount();
+</script>
+
+</body>
+</html>

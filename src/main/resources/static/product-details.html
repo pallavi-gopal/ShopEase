@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Product Details</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaf8;
+            color: #211b35;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* Announcement strip */
+        .announcement {
+            background: linear-gradient(100deg, #ed3d91, #873ee7, #315be9);
+            color: white;
+            text-align: center;
+            padding: 11px 15px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 5px 25px rgba(40,20,80,.07);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 22px 25px 5px;
+            color: #8a829a;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: #8050ce;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Main product area */
+        .details-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px 75px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        /* Image area */
+        .product-visual {
+            position: relative;
+            padding: 25px;
+            border-radius: 35px;
+            background: linear-gradient(145deg, #ffe0f0, #e8dfff, #dceaff);
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .visual-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.5);
+            filter: blur(50px);
+            top: -60px;
+            right: -50px;
+        }
+
+        .image-badge {
+            position: absolute;
+            z-index: 2;
+            top: 45px;
+            left: 45px;
+            background: white;
+            color: #a13dba;
+            padding: 11px 17px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(50,20,80,.1);
+        }
+
+        .details-image {
+            position: relative;
+            z-index: 1;
+            border-radius: 25px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 20px 45px rgba(50,20,80,.12);
+        }
+
+        .details-image img {
+            width: 100%;
+            height: 540px;
+            display: block;
+            object-fit: cover;
+            transition: transform .7s ease;
+        }
+
+        .details-image:hover img {
+            transform: scale(1.045);
+        }
+
+        .image-caption {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 17px 5px 0;
+            color: #55456d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .image-caption span:last-child {
+            color: #8050ce;
+        }
+
+        /* Product information */
+        .details-info {
+            padding: 15px 0;
+            min-width: 0;
+        }
+
+        .product-tag {
+            display: inline-block;
+            background: linear-gradient(100deg, #ffe0ef, #e8ddff);
+            color: #9443c4;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        .details-info h1 {
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            margin: 0 0 15px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: #201a34;
+        }
+
+        .rating-line {
+            color: #8b8298;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .rating-stars {
+            color: #f5a623;
+            letter-spacing: 2px;
+            font-size: 16px;
+        }
+
+        .price-panel {
+            background: linear-gradient(110deg, #fff0f7, #f0eaff);
+            border: 1px solid #f1e3ff;
+            border-radius: 18px;
+            padding: 19px 22px;
+            margin-bottom: 22px;
+        }
+
+        .price {
+            font-size: 34px;
+            font-weight: 800;
+            background: linear-gradient(100deg, #e63e91, #7746dc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0;
+        }
+
+        .price-note {
+            color: #81758e;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .description {
+            line-height: 1.9;
+            color: #777184;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .selection-group {
+            margin: 20px 0;
+        }
+
+        .selection-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #342849;
+        }
+
+        .details-info select {
+            width: 100%;
+            max-width: 380px;
+            padding: 14px 16px;
+            border: 1px solid #e6dced;
+            border-radius: 13px;
+            background: white;
+            color: #493c5d;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .details-info select:focus,
+        .details-info input:focus {
+            border-color: #a24ed7;
+            box-shadow: 0 0 0 4px rgba(162,78,215,.1);
+        }
+
+        /* Quantity control */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-control button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e6dced;
+            border-radius: 12px;
+            background: white;
+            color: #7946ca;
+            font-size: 21px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .quantity-control button:hover {
+            background: #7946ca;
+            color: white;
+        }
+
+        .details-info input {
+            width: 75px;
+            height: 42px;
+            text-align: center;
+            border: 1px solid #e6dced;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #35264e;
+            outline: none;
+        }
+
+        .stock-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e9fff3;
+            color: #16804c;
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .stock-dot {
+            width: 8px;
+            height: 8px;
+            background: #21b66c;
+            border-radius: 50%;
+        }
+
+        /* Action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 13px;
+            margin-top: 27px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            min-width: 145px;
+            border: none;
+            border-radius: 14px;
+            padding: 17px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .add-button {
+            background: linear-gradient(110deg, #ed3d91, #9845db);
+            color: white;
+            box-shadow: 0 10px 23px rgba(190,55,165,.22);
+        }
+
+        .buy-button {
+            background: linear-gradient(110deg, #7447dc, #315ee9);
+            color: white;
+            box-shadow: 0 10px 23px rgba(90,65,210,.2);
+        }
+
+        .action-buttons button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(90,50,160,.25);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #8350c8;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #e43d91;
+        }
+
+        /* Benefits */
+        .benefit-strip {
+            max-width: 1150px;
+            margin: 0 auto 70px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border-radius: 25px;
+            background: linear-gradient(110deg, #35206b, #7738bd, #d33c98);
+            color: white;
+        }
+
+        .benefit {
+            text-align: center;
+            padding: 12px;
+        }
+
+        .benefit-icon {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .benefit h3 {
+            font-size: 15px;
+            margin: 5px 0 7px;
+        }
+
+        .benefit p {
+            font-size: 12px;
+            color: #eee2ff;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Extra promotional strip */
+        .style-promo {
+            max-width: 1150px;
+            margin: 0 auto 70px;
+            padding: 45px 25px;
+            border-radius: 25px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(110deg, #ee4298, #9841d7, #315fe9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-promo h2 {
+            font-size: clamp(25px, 4vw, 38px);
+            margin: 0 0 10px;
+            font-weight: 800;
+        }
+
+        .style-promo p {
+            color: #f7eaff;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .style-promo a {
+            display: inline-block;
+            text-decoration: none;
+            background: white;
+            color: #8243ca;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .style-promo a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(30,10,60,.2);
+        }
+
+        /* Loading and error */
+        .loading-message,
+        .error-message {
+            text-align: center;
+            padding: 100px 20px;
+            font-size: 20px;
+            grid-column: 1 / -1;
+        }
+
+        .error-message a {
+            color: #8050ce;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        /* Mobile responsiveness */
+        @media(max-width: 900px) {
+            .details-container {
+                gap: 35px;
+            }
+
+            .details-image img {
+                height: 440px;
+            }
+
+            .benefit-strip,
+            .style-promo {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .announcement {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .details-container {
+                grid-template-columns: 1fr;
+                padding: 25px 18px 50px;
+                gap: 28px;
+            }
+
+            .product-visual {
+                padding: 17px;
+                border-radius: 25px;
+            }
+
+            .details-image img {
+                height: 390px;
+            }
+
+            .image-badge {
+                top: 30px;
+                left: 30px;
+            }
+
+            .details-info {
+                padding: 5px;
+            }
+
+            .details-info h1 {
+                font-size: 30px;
+            }
+
+            .price {
+                font-size: 30px;
+            }
+
+            .details-info select {
+                max-width: 100%;
+            }
+
+            .benefit-strip {
+                grid-template-columns: 1fr;
+                padding: 22px;
+                gap: 10px;
+            }
+
+            .benefit {
+                padding: 15px;
+            }
+
+            .style-promo {
+                padding: 35px 20px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .details-image img {
+                height: 310px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement">
+        ✨ DISCOVER YOUR STYLE &nbsp; | &nbsp; NEW LOOKS, NEW POSSIBILITIES &nbsp; | &nbsp; BE BOLD. BE YOU. ✨
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">ShopEase ✨</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <a href="cart.html" class="btn">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </a>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> &nbsp; / &nbsp;
+        <a href="products.html">Products</a> &nbsp; / &nbsp;
+        Product Details
+    </div>
+
+    <!-- Product Details -->
+    <section class="details-container" id="detailsContainer">
+        <h2 class="loading-message">✨ Preparing something beautiful for you...</h2>
+    </section>
+
+    <!-- Shopping benefits -->
+    <section class="benefit-strip">
+
+        <div class="benefit">
+            <div class="benefit-icon">🚚</div>
+            <h3>Easy Shopping</h3>
+            <p>A simple and convenient shopping experience.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">💎</div>
+            <h3>Curated Styles</h3>
+            <p>Discover styles selected for every personality.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">💖</div>
+            <h3>Shop Your Way</h3>
+            <p>Choose the looks that make you feel confident.</p>
+        </div>
+
+    </section>
+
+    <!-- Promotional banner -->
+    <section class="style-promo">
+        <h2>Make Every Outfit Count. ✨</h2>
+        <p>Your next favourite look is just one click away.</p>
+        <a href="products.html">Explore More Products →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h2>ShopEase ✨</h2>
+        <p>Your fashion, your confidence, your style.</p>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Store the selected database product
+        let product = null;
+
+        // Get product ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get("id");
+
+        // Update cart count
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("shopEaseCart")) || [];
+
+            let count = cart.reduce((total, item) => {
+                return total + (Number(item.quantity) || 1);
+            }, 0);
+
+            const countElement = document.getElementById("cartCount");
+
+            if (countElement) {
+                countElement.innerText = count;
+            }
+        }
+
+        // Load product from Spring Boot and MySQL
+        async function loadProductDetails() {
+            const container = document.getElementById("detailsContainer");
+
+            if (!productId) {
+                container.innerHTML = `
+                    <div class="error-message">
+                        <h2>Product ID is missing!</h2>
+                        <a href="products.html">Back to Products</a>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    "/api/products/" + encodeURIComponent(productId)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Product not found");
+                }
+
+                product = await response.json();
+
+                displayProductDetails();
+
+            } catch (error) {
+                console.error("Error loading product:", error);
+
+                container.innerHTML = `
+                    <div class="error-message">
+                        <h2>Product not found!</h2>
+                        <p>We could not load this product.</p>
+                        <a href="products.html">← Back to Products</a>
+                    </div>
+                `;
+            }
+        }
+
+        // Display product information
+        function displayProductDetails() {
+            const container = document.getElementById("detailsContainer");
+
+            const imageUrl = product.imageUrl || "images/no-image.png";
+            const description = product.description ||
+                "Discover this beautiful product from our collection.";
+
+            const stock = Math.max(0, Number(product.stock) || 0);
+
+            container.innerHTML = `
+
+                <!-- Product Image -->
+                <div class="product-visual">
+
+                    <div class="visual-glow"></div>
+
+                    <span class="image-badge">
+                        ✨ SHOP THE LOOK
+                    </span>
+
+                    <div class="details-image">
+                        <img
+                            id="productImage"
+                            src="${escapeHtml(imageUrl)}"
+                            alt="${escapeHtml(product.name)}"
+                            onerror="this.src='images/no-image.png'"
+                        >
+                    </div>
+
+                    <div class="image-caption">
+                        <span>💜 YOUR STYLE. YOUR RULES.</span>
+                        <span>ShopEase Exclusive</span>
+                    </div>
+
+                </div>
+
+                <!-- Product Information -->
+                <div class="details-info">
+
+                    <span class="product-tag">
+                        ✨ ${escapeHtml(product.category || "ShopEase Collection")}
+                    </span>
+
+                    <h1 id="productName">
+                        ${escapeHtml(product.name)}
+                    </h1>
+
+                    <div class="rating-line">
+                        <span class="rating-stars">★★★★★</span>
+                        &nbsp; Your next favourite look starts here
+                    </div>
+
+                    <div class="price-panel">
+                        <div class="price">
+                            ₹${Number(product.price).toLocaleString("en-IN")}
+                        </div>
+                        <div class="price-note">
+                            Inclusive of applicable taxes
+                        </div>
+                    </div>
+
+                    <p class="description">
+                        ${escapeHtml(description)}
+                    </p>
+
+                    <div class="selection-group">
+                        <label for="productSize">SELECT YOUR SIZE</label>
+
+                        <select id="productSize">
+                            <option value="">Choose Size</option>
+                            <option value="S">Small (S)</option>
+                            <option value="M">Medium (M)</option>
+                            <option value="L">Large (L)</option>
+                            <option value="XL">Extra Large (XL)</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <div class="selection-group">
+                        <label for="productColor">CHOOSE YOUR COLOUR</label>
+
+                        <select id="productColor">
+                            <option value="">Choose Colour</option>
+                            <option value="Black">Black</option>
+                            <option value="White">White</option>
+                            <option value="Blue">Blue</option>
+                            <option value="Red">Red</option>
+                            <option value="Pink">Pink</option>
+                        </select>
+                    </div>
+
+                    <div class="selection-group">
+                        <label for="quantity">QUANTITY</label>
+
+                        <div class="quantity-control">
+                            <button type="button" onclick="changeQuantity(-1)">−</button>
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                value="1"
+                                min="1"
+                                max="${Math.min(stock, 10)}"
+                            >
+
+                            <button type="button" onclick="changeQuantity(1)">+</button>
+                        </div>
+
+                        <div class="stock-label">
+                            <span class="stock-dot"></span>
+                            Available Stock: ${stock}
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <button
+                            type="button"
+                            class="add-button"
+                            onclick="addToCart()"
+                        >
+                            🛒 Add to Cart
+                        </button>
+
+                        <button
+                            type="button"
+                            class="buy-button"
+                            onclick="buyNow()"
+                        >
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                    <a href="products.html" class="back-link">
+                        ← Continue Exploring Products
+                    </a>
+
+                </div>
+            `;
+
+            document.title = "ShopEase | " + product.name;
+
+            const quantityInput = document.getElementById("quantity");
+
+            if (stock < 1) {
+                quantityInput.value = 0;
+                quantityInput.disabled = true;
+                document.querySelector(".add-button").disabled = true;
+                document.querySelector(".buy-button").disabled = true;
+            }
+        }
+
+        // Quantity plus and minus buttons
+        function changeQuantity(change) {
+            const input = document.getElementById("quantity");
+
+            if (!input || input.disabled) {
+                return;
+            }
+
+            const current = Number(input.value) || 1;
+            const maximum = Math.min(Number(product.stock), 10);
+
+            const updated = current + change;
+
+            if (updated >= 1 && updated <= maximum) {
+                input.value = updated;
+            }
+        }
+
+        // Escape HTML characters before displaying database text
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(character) {
+                const characters = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return characters[character];
+            });
+        }
+
+        // Get selected product details
+        function getSelectedProduct() {
+            if (!product) {
+                return null;
+            }
+
+            const size = document.getElementById("productSize").value;
+            const color = document.getElementById("productColor").value;
+            const quantity = Number(document.getElementById("quantity").value);
+
+            if (!size || !color) {
+                alert("Please select size and colour!");
+                return null;
+            }
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < 1 ||
+                quantity > 10
+            ) {
+                alert("Please enter a quantity between 1 and 10!");
+                return null;
+            }
+
+            if (quantity > Number(product.stock)) {
+                alert(
+                    "Sorry! Only " + product.stock +
+                    " items are available."
+                );
+                return null;
+            }
+
+            return {
+                id: product.id,
+                name: product.name,
+                price: Number(product.price),
+                image: product.imageUrl,
+                size: size,
+                color: color,
+                quantity: quantity
+            };
+        }
+
+        // Add product to cart
+        function addToCart() {
+            const item = getSelectedProduct();
+
+            if (!item) {
+                return;
+            }
+
+            let cart = JSON.parse(
+                localStorage.getItem("shopEaseCart")
+            ) || [];
+
+            const existing = cart.find(p =>
+                String(p.id) === String(item.id) &&
+                p.size === item.size &&
+                p.color === item.color
+            );
+
+            if (existing) {
+                if (
+                    existing.quantity + item.quantity >
+                    Number(product.stock)
+                ) {
+                    alert("You cannot add more than the available stock.");
+                    return;
+                }
+
+                existing.quantity += item.quantity;
+
+            } else {
+                cart.push(item);
+            }
+
+            localStorage.setItem("shopEaseCart", JSON.stringify(cart));
+
+            updateCartCount();
+
+            alert(item.name + " added to your cart!");
+        }
+
+        // Buy Now
+        function buyNow() {
+            const item = getSelectedProduct();
+
+            if (!item) {
+                return;
+            }
+
+            localStorage.setItem(
+                "shopEaseCart",
+                JSON.stringify([item])
+            );
+
+            updateCartCount();
+
+            window.location.href = "cart.html";
+        }
+
+        // Run when page opens
+        updateCartCount();
+        loadProductDetails();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,929 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Your Order | ShopEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ff3e91;
+            --purple: #7928ca;
+            --blue: #4263eb;
+            --dark: #171329;
+            --muted: #77748b;
+            --light: #fff8fc;
+            --border: #eee5f5;
+            --success: #16a36a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            padding: 18px 6%;
+            box-shadow: 0 3px 20px rgba(60,30,100,0.07);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--purple);
+        }
+
+        .logo span {
+            color: var(--pink);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--pink);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 75px 20px 100px;
+            text-align: center;
+            background: linear-gradient(
+                    120deg,
+                    #ffd1e7,
+                    #e4d1ff,
+                    #d9e2ff
+            );
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+        }
+
+        .hero::before {
+            width: 280px;
+            height: 280px;
+            top: -120px;
+            left: 5%;
+        }
+
+        .hero::after {
+            width: 220px;
+            height: 220px;
+            bottom: -110px;
+            right: 8%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            color: #a21b70;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 58px);
+            margin-bottom: 14px;
+            color: var(--dark);
+        }
+
+        .hero p {
+            color: #5d5475;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .tracking-container {
+            max-width: 900px;
+            margin: -45px auto 75px;
+            padding: 0 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tracking-card {
+            background: white;
+            padding: 42px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(85,40,130,0.10);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .tracking-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #ffe0ef, #e9ddff);
+            border-radius: 23px;
+            font-size: 37px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* TRACKING FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #e7ddec;
+            border-radius: 12px;
+            background: white;
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 15px;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(121,40,202,0.09);
+        }
+
+        input::placeholder {
+            color: #aaa5b7;
+        }
+
+        .track-btn {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(110deg, var(--pink), var(--purple));
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(121,40,202,0.2);
+            transition: 0.3s;
+        }
+
+        .track-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(121,40,202,0.3);
+        }
+
+        .track-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .tracking-hint {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* RESULT */
+
+        #result {
+            margin-top: 35px;
+        }
+
+        .order-info {
+            background: #fffaff;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .order-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .order-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee8f4;
+            font-size: 14px;
+        }
+
+        .order-detail strong {
+            color: var(--dark);
+        }
+
+        .order-detail span:last-child {
+            text-align: right;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #f0e6ff;
+            color: var(--purple);
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        .status.delivered {
+            color: #087a4e;
+            background: #ddf8eb;
+        }
+
+        .status.cancelled {
+            color: #bd263c;
+            background: #ffe5e9;
+        }
+
+        /* DELIVERY PROGRESS */
+
+        .progress-heading {
+            margin: 30px 0 18px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .steps {
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .step {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            background: #faf8fc;
+            border: 1px solid #eeeaf3;
+            border-radius: 13px;
+            color: #9690a2;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .step-circle {
+            width: 31px;
+            height: 31px;
+            min-width: 31px;
+            display: grid;
+            place-items: center;
+            background: #ece9f0;
+            border-radius: 50%;
+            color: #918b9c;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .step.active {
+            color: var(--purple);
+            background: #f7efff;
+            border-color: #e3cdfa;
+        }
+
+        .step.active .step-circle {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white;
+        }
+
+        .cancelled-message {
+            padding: 18px;
+            border-radius: 13px;
+            background: #fff0f2;
+            color: #bd263c;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .error-message {
+            padding: 16px;
+            border-radius: 12px;
+            background: #fff0f2;
+            border: 1px solid #ffd5dc;
+            color: #bd263c;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* EXTRA HELP */
+
+        .help-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .help-card {
+            padding: 20px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #fff1f8, #f5efff);
+            text-align: center;
+        }
+
+        .help-card .icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .help-card h3 {
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .help-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* SHOPPING LINK */
+
+        .continue-shopping {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .continue-shopping a {
+            color: var(--purple);
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .continue-shopping a:hover {
+            color: var(--pink);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 48px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(110deg, #24114b, #54208c, #7928ca);
+        }
+
+        footer h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8dafa;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 23px;
+        }
+
+        .footer-links a {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 55px 15px 85px;
+            }
+
+            .tracking-container {
+                margin-top: -35px;
+                padding: 0 15px;
+            }
+
+            .tracking-card {
+                padding: 28px 20px;
+                border-radius: 19px;
+            }
+
+            .section-heading h2 {
+                font-size: 24px;
+            }
+
+            .order-detail {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .order-detail span:last-child {
+                text-align: left;
+            }
+
+            .help-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+            ShopEase <span>✦</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">🛒 Cart</a>
+            <a href="track-order.html" class="active">Track Order</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">YOUR SHOPPING JOURNEY</div>
+
+        <h1>Track Your Order 📦</h1>
+
+        <p>
+            Your favourite styles are on their way.
+            Stay updated with every delivery step.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- TRACKING CONTENT -->
+
+<main class="tracking-container">
+
+    <section class="tracking-card">
+
+        <div class="section-heading">
+
+            <div class="tracking-icon">🚚</div>
+
+            <h2>Where Is Your Order?</h2>
+
+            <p>
+                Enter your ShopEase order number below
+                to check the latest delivery status.
+            </p>
+
+        </div>
+
+        <!-- TRACKING FORM -->
+
+        <form id="trackingForm">
+
+            <div class="form-group">
+
+                <label for="orderNumber">
+                    Your Order Number
+                </label>
+
+                <input
+                        type="text"
+                        id="orderNumber"
+                        placeholder="Example: SE1795713239081"
+                        autocomplete="off"
+                        required
+                >
+
+            </div>
+
+            <button type="submit" id="trackButton" class="track-btn">
+                Track My Order →
+            </button>
+
+        </form>
+
+        <p class="tracking-hint">
+            💡 Your order number is available in your order confirmation.
+        </p>
+
+        <!-- ORDER RESULT -->
+
+        <div id="result"></div>
+
+        <!-- HELP CARDS -->
+
+        <div class="help-section">
+
+            <div class="help-card">
+
+                <div class="icon">📦</div>
+
+                <h3>Order Updates</h3>
+
+                <p>
+                    Check your order progress whenever you need.
+                </p>
+
+            </div>
+
+            <div class="help-card">
+
+                <div class="icon">💜</div>
+
+                <h3>Need Assistance?</h3>
+
+                <p>
+                    Our team is here to help with your shopping experience.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="continue-shopping">
+            <a href="products.html">← Continue Shopping</a>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>ShopEase ✨</h2>
+
+    <p>Your fashion, your confidence, your style.</p>
+
+    <div class="footer-links">
+
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="categories.html">Categories</a>
+        <a href="contact.html">Contact</a>
+        <a href="track-order.html">Track Order</a>
+
+    </div>
+
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // READ ORDER NUMBER FROM URL
+
+    const trackingParams = new URLSearchParams(
+        window.location.search
+    );
+
+    const requestedOrderNumber =
+        trackingParams.get("orderNumber");
+
+    if (requestedOrderNumber) {
+        document.getElementById("orderNumber").value =
+            requestedOrderNumber;
+    }
+
+    const form = document.getElementById("trackingForm");
+    const result = document.getElementById("result");
+    const button = document.getElementById("trackButton");
+
+    // TRACK ORDER FORM
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const orderNumber =
+            document.getElementById("orderNumber").value.trim();
+
+        if (!orderNumber) {
+            return;
+        }
+
+        button.disabled = true;
+        button.innerText = "Searching for your order...";
+
+        result.innerHTML = "";
+
+        try {
+
+            const response = await fetch(
+                "/api/orders/track/" +
+                encodeURIComponent(orderNumber)
+            );
+
+            if (response.status === 404) {
+                throw new Error(
+                    "No order found. Please check your order number."
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to track your order. Please try again."
+                );
+            }
+
+            const order = await response.json();
+
+            showOrder(order);
+
+        } catch (error) {
+
+            result.innerHTML =
+                '<div class="error-message">' +
+                escapeHTML(error.message) +
+                '</div>';
+
+        } finally {
+
+            button.disabled = false;
+            button.innerText = "Track My Order →";
+
+        }
+
+    });
+
+    // DISPLAY ORDER INFORMATION
+
+    function showOrder(order) {
+
+        const status = (order.status || "PLACED").toUpperCase();
+
+        const stages = [
+            "PLACED",
+            "SHIPPED",
+            "DELIVERED"
+        ];
+
+        const currentStage = stages.indexOf(status);
+
+        let statusClass = "";
+
+        if (status === "DELIVERED") {
+            statusClass = "delivered";
+        } else if (status === "CANCELLED") {
+            statusClass = "cancelled";
+        }
+
+        let stepsHTML = "";
+
+        if (status === "CANCELLED") {
+
+            stepsHTML = `
+                <div class="cancelled-message">
+                    ❌ This order has been cancelled.
+                    Please contact ShopEase support for assistance.
+                </div>
+            `;
+
+        } else {
+
+            stepsHTML = stages.map((stage, index) => {
+
+                const active = index <= currentStage;
+
+                const icons = ["✓", "✓", "✓"];
+
+                return `
+                    <div class="step ${active ? "active" : ""}">
+
+                        <div class="step-circle">
+                            ${active ? icons[index] : "○"}
+                        </div>
+
+                        <div>
+                            ${stage}
+                            ${
+                    active
+                        ? " — Completed"
+                        : " — Pending"
+                }
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("");
+
+        }
+
+        const amount = Number(order.totalAmount);
+
+        const formattedAmount = Number.isFinite(amount)
+            ? amount.toLocaleString("en-IN")
+            : "N/A";
+
+        result.innerHTML = `
+
+            <div class="order-info">
+
+                <h2>✨ Your Order Details</h2>
+
+                <div class="order-detail">
+                    <strong>Order Number</strong>
+                    <span>${escapeHTML(order.orderNumber)}</span>
+                </div>
+
+                <div class="order-detail">
+                    <strong>Order Date</strong>
+                    <span>${escapeHTML(order.orderDate || "N/A")}</span>
+                </div>
+
+                <div class="order-detail">
+                    <strong>Total Amount</strong>
+                    <span>₹${formattedAmount}</span>
+                </div>
+
+                <div class="order-detail">
+                    <strong>Payment Method</strong>
+                    <span>${escapeHTML(order.paymentMethod || "N/A")}</span>
+                </div>
+
+                <div class="order-detail">
+                    <strong>Current Status</strong>
+                    <span class="status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </span>
+                </div>
+
+                <h3 class="progress-heading">
+                    Delivery Progress
+                </h3>
+
+                <div class="steps">
+                    ${stepsHTML}
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+    // PREVENT HTML INJECTION
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

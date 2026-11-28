@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7928ca">
+    <title>Login | ShopEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink:#ff3e91;
+            --purple:#7928ca;
+            --blue:#4263eb;
+            --dark:#171329;
+        }
+
+        * {
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+        }
+
+        body {
+            min-height:100vh;
+            font-family:'DM Sans',sans-serif;
+            color:var(--dark);
+            background:linear-gradient(125deg,#ffe5f1,#e8dcff 55%,#dce8ff);
+            display:grid;
+            place-items:center;
+            padding:28px;
+        }
+
+        .shell {
+            width:min(1120px,100%);
+            min-height:680px;
+            display:grid;
+            grid-template-columns:1.08fr .92fr;
+            overflow:hidden;
+            border-radius:34px;
+            background:#fff;
+            box-shadow:0 28px 90px rgba(67,34,115,.18);
+        }
+
+        .visual {
+            position:relative;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            min-height:680px;
+            padding:46px;
+            color:white;
+            overflow:hidden;
+            background:linear-gradient(135deg,rgba(255,62,145,.78),rgba(121,40,202,.68) 55%,rgba(66,99,235,.64)),url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1400') center/cover;
+        }
+
+        .visual:after {
+            content:"";
+            position:absolute;
+            width:440px;
+            height:440px;
+            border:1px solid rgba(255,255,255,.35);
+            border-radius:50%;
+            right:-170px;
+            bottom:-170px;
+            box-shadow:0 0 0 35px rgba(255,255,255,.07),0 0 0 75px rgba(255,255,255,.05);
+        }
+
+        .brand {
+            position:relative;
+            z-index:1;
+            color:#fff;
+            font-size:30px;
+            font-weight:800;
+            letter-spacing:-1.5px;
+            text-decoration:none;
+        }
+
+        .visual-copy {
+            position:relative;
+            z-index:1;
+            max-width:480px;
+            padding-bottom:24px;
+        }
+
+        .eyebrow {
+            display:inline-block;
+            padding:9px 15px;
+            border-radius:30px;
+            background:rgba(255,255,255,.19);
+            border:1px solid rgba(255,255,255,.32);
+            font-size:11px;
+            font-weight:800;
+            letter-spacing:2px;
+        }
+
+        .visual h1 {
+            margin:22px 0 18px;
+            font-family:'Playfair Display',serif;
+            font-size:clamp(48px,5.3vw,72px);
+            line-height:1.04;
+            letter-spacing:-1.5px;
+        }
+
+        .visual p {
+            max-width:410px;
+            color:rgba(255,255,255,.9);
+            font-size:16px;
+            line-height:1.8;
+        }
+
+        .visual-foot {
+            position:relative;
+            z-index:1;
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:1.5px;
+            color:rgba(255,255,255,.85);
+        }
+
+        .form-side {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:54px 48px;
+            background:radial-gradient(circle at 100% 0,#f6eaff,transparent 35%),#fff;
+        }
+
+        .form-box {
+            width:100%;
+            max-width:410px;
+        }
+
+        .mobile-brand {
+            display:none;
+            color:var(--purple);
+            font-size:27px;
+            font-weight:800;
+            text-decoration:none;
+            margin-bottom:30px;
+        }
+
+        .form-box .kicker {
+            color:var(--pink);
+            font-size:11px;
+            letter-spacing:2.5px;
+            font-weight:800;
+        }
+
+        h2 {
+            margin:12px 0 9px;
+            font-size:36px;
+            line-height:1.15;
+            letter-spacing:-1.5px;
+        }
+
+        .subtitle {
+            color:#82778e;
+            font-size:14px;
+            line-height:1.7;
+            margin-bottom:30px;
+        }
+
+        label {
+            display:block;
+            margin:18px 0 8px;
+            color:#40364d;
+            font-size:13px;
+            font-weight:800;
+        }
+
+        input {
+            width:100%;
+            padding:15px 16px;
+            border:1px solid #e6ddeb;
+            border-radius:13px;
+            outline:none;
+            background:#fff;
+            color:var(--dark);
+            font:500 14px 'DM Sans',sans-serif;
+            transition:.2s;
+        }
+
+        input:focus {
+            border-color:#a66be0;
+            box-shadow:0 0 0 4px rgba(121,40,202,.09);
+        }
+
+        .password-wrap {
+            position:relative;
+        }
+
+        .password-wrap input {
+            padding-right:76px;
+        }
+
+        .show-password {
+            position:absolute;
+            top:50%;
+            right:13px;
+            transform:translateY(-50%);
+            border:0;
+            background:transparent;
+            color:var(--purple);
+            font-size:11px;
+            font-weight:800;
+            cursor:pointer;
+        }
+
+        .login-btn {
+            width:100%;
+            margin-top:26px;
+            padding:16px 20px;
+            border:0;
+            border-radius:30px;
+            color:white;
+            background:linear-gradient(105deg,var(--pink),var(--purple),var(--blue));
+            box-shadow:0 12px 25px rgba(121,40,202,.22);
+            font:800 14px 'DM Sans',sans-serif;
+            letter-spacing:.7px;
+            cursor:pointer;
+            transition:.25s;
+        }
+
+        .login-btn:hover {
+            transform:translateY(-2px);
+            box-shadow:0 16px 30px rgba(121,40,202,.28);
+        }
+
+        .login-btn:disabled {
+            opacity:.65;
+            cursor:wait;
+            transform:none;
+        }
+
+        .message {
+            min-height:20px;
+            margin-top:14px;
+            font-size:13px;
+            text-align:center;
+        }
+
+        .login-link {
+            margin-top:23px;
+            color:#81758b;
+            text-align:center;
+            font-size:13px;
+        }
+
+        .login-link a,.back-link {
+            color:var(--purple);
+            font-weight:800;
+            text-decoration:none;
+        }
+
+        .back-link {
+            display:inline-block;
+            margin-top:20px;
+            font-size:13px;
+        }
+
+        @media(max-width:850px) {
+            body { padding:16px; }
+            .shell {
+                max-width:560px;
+                min-height:0;
+                grid-template-columns:1fr;
+            }
+            .visual { display:none; }
+            .form-side { padding:44px 34px; }
+            .mobile-brand { display:inline-block; }
+        }
+
+        @media(max-width:480px) {
+            body { padding:0; background:#fff; }
+            .shell {
+                min-height:100vh;
+                border-radius:0;
+                box-shadow:none;
+            }
+            .form-side {
+                padding:30px 23px;
+                align-items:center;
+            }
+            h2 { font-size:31px; }
+        }
+    </style>
+</head>
+
+<body>
+<main class="shell">
+
+    <section class="visual" aria-label="ShopEase fashion welcome">
+        <a class="brand" href="index.html">ShopEase ✨</a>
+
+        <div class="visual-copy">
+            <span class="eyebrow">YOUR STYLE. YOUR STORY.</span>
+            <h1>Wear your<br>own vibe.</h1>
+            <p>
+                Welcome back to ShopEase. Sign in to explore fresh collections,
+                revisit your orders and keep every favourite look close.
+            </p>
+        </div>
+
+        <div class="visual-foot">NEW SEASON · NEW STYLE · NEW YOU</div>
+    </section>
+
+    <section class="form-side">
+        <div class="form-box">
+
+            <a class="mobile-brand" href="index.html">ShopEase ✨</a>
+
+            <span class="kicker">WELCOME BACK</span>
+            <h2>Sign in to ShopEase</h2>
+            <p class="subtitle">Enter your account details to continue shopping.</p>
+
+            <form id="loginForm">
+
+                <label for="email">Email address</label>
+                <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="username"
+                        required
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-wrap">
+                    <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                    >
+                    <button
+                            type="button"
+                            class="show-password"
+                            id="showPasswordButton"
+                            onclick="togglePassword()"
+                    >SHOW</button>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    LOGIN
+                </button>
+
+                <p class="message" id="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="login-link">
+                New to ShopEase?
+                <a href="register.html" id="registerLink">Create an account</a>
+            </div>
+
+            <a class="back-link" href="index.html">← Back to shopping</a>
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // Only allow known internal destinations.
+    function getSafeNextPage() {
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get("next");
+
+        const allowedPages = [
+            "index.html",
+            "my-orders.html",
+            "checkout.html"
+        ];
+
+        return allowedPages.includes(next) ? next : null;
+    }
+
+    // Preserve the destination when moving from login to registration.
+    const nextPage = getSafeNextPage();
+
+    if (nextPage) {
+        document.getElementById("registerLink").href =
+            "register.html?next=" + encodeURIComponent(nextPage);
+    }
+
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.getElementById("showPasswordButton");
+
+        const visible = password.type === "password";
+
+        password.type = visible ? "text" : "password";
+        button.textContent = visible ? "HIDE" : "SHOW";
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const message = document.getElementById("message");
+        const button = document.getElementById("loginBtn");
+
+        button.disabled = true;
+        button.textContent = "SIGNING IN...";
+        message.textContent = "";
+        message.style.color = "#cc3366";
+
+        try {
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Invalid email or password.");
+            }
+
+            message.style.color = "#16834b";
+            message.textContent = "Login successful! Welcome to ShopEase.";
+            button.textContent = "SUCCESS!";
+
+            setTimeout(() => {
+
+                if (result.role === "ROLE_ADMIN") {
+                    window.location.replace("admin-products.html");
+
+                } else if (result.role === "ROLE_CUSTOMER") {
+                    window.location.replace(nextPage || "index.html");
+
+                } else {
+                    message.style.color = "#cc3366";
+                    message.textContent = "Unable to identify your account role.";
+
+                    button.disabled = false;
+                    button.textContent = "LOGIN";
+                }
+
+            }, 500);
+
+        } catch (error) {
+            message.textContent = error.message;
+            button.disabled = false;
+            button.textContent = "LOGIN";
+        }
+    });
+</script>
+
+</body>
+</html>

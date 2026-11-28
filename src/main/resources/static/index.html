@@ -1,0 +1,1309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase | Discover Your Style</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #ff3e91;
+    --purple: #7928ca;
+    --orange: #ff8a35;
+    --blue: #4263eb;
+    --dark: #171329;
+    --light: #fff8fc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background: var(--light);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ANNOUNCEMENT BAR */
+.announcement {
+    background: linear-gradient(90deg, #ff3e91, #7928ca, #4263eb);
+    color: white;
+    text-align: center;
+    padding: 11px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 5px 25px rgba(50,20,80,0.08);
+}
+
+.navbar {
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    background: linear-gradient(110deg, #ff3e91, #7928ca, #4263eb);
+    -webkit-background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 700;
+    position: relative;
+    transition: .3s;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 3px;
+    border-radius: 10px;
+    background: var(--pink);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.account-actions [hidden] {
+    display: none !important;
+}
+
+.login-button, .account-link, .logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.login-button {
+    color: #7928ca;
+    border: 1.5px solid #d9b8f5;
+    background: #fff;
+}
+
+.login-button:hover, .account-link:hover {
+    transform: translateY(-2px);
+    background: #f8eaff;
+}
+
+.account-greeting {
+    color: #5d3b79;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.account-link {
+    color: #7928ca;
+    background: #f7eaff;
+}
+
+.logout-button {
+    border: 0;
+    color: white;
+    background: linear-gradient(110deg, #ff3e91, #7928ca);
+}
+
+.logout-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(160,45,170,.22);
+}
+
+.cart-button {
+    background: linear-gradient(110deg, #ff3e91, #7928ca);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 7px 18px rgba(160,45,170,.25);
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.cart-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(160,45,170,.35);
+}
+
+/* HERO */
+.hero {
+    min-height: 640px;
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 45px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 20%, #ffb3d6 0, transparent 32%),
+        radial-gradient(circle at 85% 15%, #b9a8ff 0, transparent 32%),
+        linear-gradient(120deg, #ffe5f1, #e8dcff 55%, #dce8ff);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,.28);
+    border-radius: 50%;
+    top: -190px;
+    left: 35%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: white;
+    color: #c02b85;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    box-shadow: 0 5px 20px rgba(100,30,100,.1);
+}
+
+.hero h1 {
+    font-size: clamp(52px, 6.2vw, 88px);
+    line-height: .99;
+    letter-spacing: -5px;
+    margin: 28px 0;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(100deg, #ff2389, #9029cf, #405de6);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 490px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #5f526d;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    display: inline-block;
+    background: linear-gradient(110deg, #ff3e91, #7928ca);
+    color: white;
+    padding: 16px 30px;
+    border-radius: 35px;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(180,40,140,.25);
+    transition: .3s;
+}
+
+.primary-button:hover {
+    transform: translateY(-5px);
+}
+
+.secondary-button {
+    display: inline-block;
+    background: white;
+    color: #7928ca;
+    padding: 16px 27px;
+    border-radius: 35px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.secondary-button:hover {
+    background: #f6e9ff;
+    transform: translateY(-4px);
+}
+
+.hero-image {
+    position: relative;
+    min-height: 470px;
+    z-index: 2;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    border-radius: 48% 48% 25px 25px;
+    box-shadow: 0 25px 60px rgba(70,30,100,.2);
+    border: 8px solid rgba(255,255,255,.7);
+}
+
+.floating-tag {
+    position: absolute;
+    background: white;
+    padding: 17px 22px;
+    border-radius: 18px;
+    font-weight: 800;
+    box-shadow: 0 12px 30px rgba(50,20,80,.16);
+    animation: float 3s ease-in-out infinite;
+}
+
+.tag-one {
+    top: 35px;
+    right: -20px;
+    color: #ff3e91;
+}
+
+.tag-two {
+    bottom: 35px;
+    left: -30px;
+    color: #7928ca;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* MOVING TEXT */
+.marquee {
+    overflow: hidden;
+    background: linear-gradient(90deg, #7928ca, #ff3e91, #ff8a35);
+    color: white;
+    padding: 17px 0;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+.marquee-track span {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding-right: 45px;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* GENERAL SECTIONS */
+.section {
+    padding: 90px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: #e23894;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px, 4vw, 53px);
+    letter-spacing: -2px;
+    margin: 12px 0;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: #81758b;
+    font-size: 15px;
+}
+
+/* CATEGORIES */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.category {
+    min-height: 260px;
+    border-radius: 28px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    transition: .4s;
+}
+
+.category:hover {
+    transform: translateY(-10px) scale(1.015);
+}
+
+.category::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(20,10,40,.85), transparent 85%);
+    z-index: 1;
+}
+
+.category img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.category:hover img {
+    transform: scale(1.09);
+}
+
+.category-content {
+    position: relative;
+    z-index: 2;
+}
+
+.category-content small {
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.category h3 {
+    font-size: 29px;
+    margin: 7px 0;
+}
+
+.category-content span {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* PRODUCT SECTION */
+.trending {
+    background:
+        radial-gradient(circle at 0 0, #ffe0f0, transparent 35%),
+        linear-gradient(180deg, #fff7fc, #f2edff);
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 23px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(70,35,100,.07);
+    transition: .35s;
+}
+
+.product:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 20px 40px rgba(70,35,100,.15);
+}
+
+.product-image {
+    height: 290px;
+    position: relative;
+    overflow: hidden;
+    background: #f5eafa;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(100deg, #ff3e91, #7928ca);
+    color: white;
+    padding: 8px 13px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    border-radius: 20px;
+}
+
+.product-info {
+    padding: 21px;
+}
+
+.product-info small {
+    color: #9b7ca7;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.product-info p {
+    font-size: 13px;
+    color: #85798d;
+    line-height: 1.5;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.price {
+    color: #7928ca;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.view-product {
+    background: linear-gradient(110deg, #ff3e91, #7928ca);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.view-product:hover {
+    transform: scale(1.06);
+}
+
+/* FEATURE STRIP */
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    padding: 55px 7%;
+    background: linear-gradient(110deg, #4522a8, #8125bd, #e53d91);
+    color: white;
+}
+
+.feature {
+    text-align: center;
+    padding: 10px;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.feature h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.feature p {
+    font-size: 13px;
+    opacity: .85;
+}
+
+/* OFFER */
+.offer {
+    margin: 80px 7%;
+    border-radius: 35px;
+    padding: 75px 30px;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(circle at 10% 10%, #ffb7d8, transparent 35%),
+        linear-gradient(120deg, #ff3e91, #7928ca 55%, #4263eb);
+}
+
+.offer h2 {
+    font-size: clamp(35px, 5vw, 62px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 15px 0;
+}
+
+.offer p {
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+.offer .primary-button {
+    background: white;
+    color: #7928ca;
+    box-shadow: none;
+}
+
+.offer .primary-button:hover {
+    background: #fff0f8;
+}
+
+/* FOOTER */
+footer {
+    background: #171329;
+    color: white;
+    padding: 65px 7% 25px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 40px;
+}
+
+.footer-brand .logo {
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+.footer-brand p {
+    color: #bdb4cb;
+    max-width: 380px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.footer-column h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.footer-column a {
+    display: block;
+    color: #c6bdd2;
+    margin-bottom: 13px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: #ff69ad;
+    transform: translateX(5px);
+}
+
+.copyright {
+    border-top: 1px solid #38314a;
+    padding-top: 22px;
+    text-align: center;
+    color: #a9a0b8;
+    font-size: 12px;
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .navbar {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+
+    .account-actions {
+        gap: 6px;
+    }
+
+    .login-button, .account-link, .logout-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        padding: 65px 5%;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .categories, .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 4%;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 27px;
+    }
+
+    .account-actions {
+        order: 2;
+        gap: 6px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 13px;
+        flex-wrap: wrap;
+        order: 4;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .cart-button {
+        order: 3;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 6%;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        min-height: 350px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    .tag-one {
+        right: 0;
+    }
+
+    .tag-two {
+        left: 0;
+    }
+
+    .categories, .products {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .category {
+        min-height: 240px;
+    }
+
+    .product-image {
+        height: 320px;
+    }
+
+    .feature-strip {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .offer {
+        margin: 50px 5%;
+        padding: 55px 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+    ✨ NEW SEASON. NEW STYLE. NEW YOU. &nbsp; | &nbsp;
+    DISCOVER YOUR NEXT FAVOURITE LOOK ✨
+</div>
+
+<header>
+    <div class="navbar">
+
+        <a href="index.html" class="logo">ShopEase ✨</a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="products.html">Collections</a>
+            <a href="track-order.html">Track Order</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="account-actions" id="accountActions">
+            <a href="login.html" class="login-button" id="loginButton">Login</a>
+            <span class="account-greeting" id="accountGreeting" hidden></span>
+            <a href="my-orders.html" class="account-link" id="myOrdersLink" hidden>My Orders</a>
+            <a href="admin-products.html" class="account-link" id="adminPanelLink" hidden>Admin Panel</a>
+            <button type="button" class="logout-button" id="customerLogoutButton" onclick="logoutFromStore()" hidden>Logout</button>
+        </div>
+
+        <a href="cart.html" class="cart-button">
+            🛍️ Cart (<span id="cartCount">0</span>)
+        </a>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">✦ THE NEW FASHION EDITION ✦</span>
+
+        <h1>
+            Wear Your
+            <span>Own Vibe.</span>
+        </h1>
+
+        <p class="hero-description">
+            Fashion is more than what you wear.
+            It's how you express yourself.
+            Explore the latest looks, discover your style
+            and make every moment unforgettable.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="products.html" class="primary-button">
+                EXPLORE COLLECTION →
+            </a>
+
+            <a href="categories.html" class="secondary-button">
+                Discover More
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000"
+            alt="Fashion collection">
+
+        <div class="floating-tag tag-one">
+            ✨ NEW ARRIVALS
+        </div>
+
+        <div class="floating-tag tag-two">
+            💖 FIND YOUR STYLE
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MOVING MARQUEE -->
+<div class="marquee">
+    <div class="marquee-track">
+        <span>✦ STYLE IS YOUR SUPERPOWER</span>
+        <span>✦ BE BOLD. BE YOU.</span>
+        <span>✦ FASHION NEVER STOPS</span>
+        <span>✦ DISCOVER SOMETHING BEAUTIFUL</span>
+        <span>✦ STYLE IS YOUR SUPERPOWER</span>
+        <span>✦ BE BOLD. BE YOU.</span>
+        <span>✦ FASHION NEVER STOPS</span>
+        <span>✦ DISCOVER SOMETHING BEAUTIFUL</span>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section reveal">
+
+    <div class="section-heading">
+        <small>EXPLORE YOUR WORLD</small>
+        <h2>Find Your Fashion Mood.</h2>
+        <p>Different styles. Different personalities. One destination.</p>
+    </div>
+
+    <div class="categories">
+
+        <a href="categories.html" class="category">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800" alt="Women's fashion">
+            <div class="category-content">
+                <small>EXPRESS YOURSELF</small>
+                <h3>Women's Edit</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a href="categories.html" class="category">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" alt="Men's fashion">
+            <div class="category-content">
+                <small>OWN YOUR LOOK</small>
+                <h3>Men's Edit</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+        <a href="categories.html" class="category">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800" alt="Footwear and accessories">
+            <div class="category-content">
+                <small>COMPLETE THE LOOK</small>
+                <h3>Accessories</h3>
+                <span>Explore Collection →</span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- TRENDING PRODUCTS -->
+<section class="section trending reveal" id="trending">
+
+    <div class="section-heading">
+        <small>THE CROWD FAVOURITES</small>
+        <h2>Trending Right Now 🔥</h2>
+        <p>Discover styles that deserve a place in your wardrobe.</p>
+    </div>
+
+    <div class="products" id="trendingProducts">
+
+        <p style="grid-column:1/-1;text-align:center;padding:30px;">
+            Loading our latest styles...
+        </p>
+
+    </div>
+
+    <div style="text-align:center;margin-top:40px;">
+        <a href="products.html" class="primary-button">
+            VIEW ALL PRODUCTS →
+        </a>
+    </div>
+
+</section>
+
+<!-- BENEFITS -->
+<section class="feature-strip reveal">
+
+    <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>Easy Shopping</h3>
+        <p>A smooth shopping experience from start to finish.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">💎</div>
+        <h3>Curated Styles</h3>
+        <p>Explore fashion picks for every personality.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">💖</div>
+        <h3>Shop Your Way</h3>
+        <p>Find the looks that make you feel confident.</p>
+    </div>
+
+</section>
+
+<!-- SPECIAL OFFER -->
+<section class="offer reveal">
+
+    <small style="font-weight:800;letter-spacing:3px;">
+        YOUR NEXT LOOK IS WAITING
+    </small>
+
+    <h2>Make Every Outfit Count.</h2>
+
+    <p>
+        Explore the collection and find something you love.
+    </p>
+
+    <a href="products.html" class="primary-button">
+        START SHOPPING →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <a href="index.html" class="logo">ShopEase ✨</a>
+
+            <p>
+                Fashion is your story. Wear it with confidence.
+                Discover your style, express your personality
+                and make every day a little more beautiful.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Shopping Cart</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>ShopEase</h3>
+            <a href="track-order.html">Track Your Order</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Create Account</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 ShopEase. All Rights Reserved. Made with ❤️
+    </div>
+
+</footer>
+
+<script>
+
+// CUSTOMER / ADMIN ACCOUNT NAVIGATION
+async function loadAccountNavigation() {
+    const loginButton = document.getElementById("loginButton");
+    const greeting = document.getElementById("accountGreeting");
+    const myOrdersLink = document.getElementById("myOrdersLink");
+    const adminPanelLink = document.getElementById("adminPanelLink");
+    const logoutButton = document.getElementById("customerLogoutButton");
+
+    try {
+        const response = await fetch("/api/auth/me", {
+            method: "GET",
+            credentials: "same-origin",
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) {
+            return;
+        }
+
+        const account = await response.json();
+        loginButton.hidden = true;
+        greeting.hidden = false;
+        logoutButton.hidden = false;
+        greeting.textContent = "Hi, " + (account.fullName || "there").split(" ")[0];
+
+        if (account.role === "CUSTOMER") {
+            myOrdersLink.hidden = false;
+        } else if (account.role === "ADMIN") {
+            adminPanelLink.hidden = false;
+        }
+    } catch (error) {
+        console.warn("Could not load account navigation:", error);
+    }
+}
+
+async function logoutFromStore() {
+    const button = document.getElementById("customerLogoutButton");
+    button.disabled = true;
+    button.textContent = "Logging out...";
+
+    try {
+        const response = await fetch("/api/auth/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            throw new Error("Logout failed. Please try again.");
+        }
+
+        window.location.replace("index.html");
+    } catch (error) {
+        alert(error.message);
+        button.disabled = false;
+        button.textContent = "Logout";
+    }
+}
+
+// CART COUNT
+function updateCartCount() {
+
+    let cart = JSON.parse(localStorage.getItem("shopEaseCart")) || [];
+
+    let count = cart.reduce((total, item) => {
+        return total + (Number(item.quantity) || 1);
+    }, 0);
+
+    let countElement = document.getElementById("cartCount");
+
+    if (countElement) {
+        countElement.innerText = count;
+    }
+}
+
+// LOAD REAL PRODUCTS FROM SPRING BOOT
+async function loadTrendingProducts() {
+
+    const container = document.getElementById("trendingProducts");
+
+    try {
+
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+            throw new Error("Could not load products");
+        }
+
+        const products = await response.json();
+
+        container.innerHTML = "";
+
+        if (!products || products.length === 0) {
+            container.innerHTML =
+                "<p style='grid-column:1/-1;text-align:center;'>No products available right now.</p>";
+            return;
+        }
+
+        products.slice(0, 6).forEach((product, index) => {
+
+            const image = product.imageUrl ||
+                "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600";
+
+            const productCard = document.createElement("article");
+            productCard.className = "product";
+
+            const imageBox = document.createElement("div");
+            imageBox.className = "product-image";
+
+            const img = document.createElement("img");
+            img.src = image;
+            img.alt = product.name || "ShopEase product";
+            img.loading = "lazy";
+
+            img.onerror = function() {
+                this.src = "https://images.unsplash.com/photo-1445205170230-053b83016050?w=600";
+            };
+
+            const label = document.createElement("span");
+            label.className = "product-label";
+            label.textContent = index === 0 ? "TRENDING" : "SHOP NOW";
+
+            imageBox.appendChild(img);
+            imageBox.appendChild(label);
+
+            const info = document.createElement("div");
+            info.className = "product-info";
+
+            const category = document.createElement("small");
+            category.textContent = product.category || "FASHION";
+
+            const name = document.createElement("h3");
+            name.textContent = product.name || "Fashion Product";
+
+            const description = document.createElement("p");
+            description.textContent = product.description || "Discover this beautiful collection.";
+
+            const bottom = document.createElement("div");
+            bottom.className = "product-bottom";
+
+            const price = document.createElement("span");
+            price.className = "price";
+            price.textContent = "₹" + Number(product.price || 0).toLocaleString("en-IN");
+
+            const link = document.createElement("a");
+            link.className = "view-product";
+            link.href = "product-details.html?id=" + encodeURIComponent(product.id);
+            link.textContent = "VIEW PRODUCT →";
+
+            bottom.appendChild(price);
+            bottom.appendChild(link);
+
+            info.appendChild(category);
+            info.appendChild(name);
+            info.appendChild(description);
+            info.appendChild(bottom);
+
+            productCard.appendChild(imageBox);
+            productCard.appendChild(info);
+
+            container.appendChild(productCard);
+
+        });
+
+    } catch (error) {
+
+        console.error("Product loading error:", error);
+
+        container.innerHTML =
+            "<p style='grid-column:1/-1;text-align:center;padding:30px;'>Unable to load products. Please try refreshing the page.</p>";
+    }
+}
+
+// SCROLL ANIMATIONS
+function setupScrollAnimations() {
+
+    const elements = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(element => element.classList.add("visible"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    elements.forEach(element => observer.observe(element));
+}
+
+// START HOMEPAGE
+updateCartCount();
+loadTrendingProducts();
+setupScrollAnimations();
+loadAccountNavigation();
+
+</script>
+
+</body>
+</html>
