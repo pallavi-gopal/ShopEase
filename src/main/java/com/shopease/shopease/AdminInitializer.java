@@ -1,11 +1,11 @@
 
 package com.shopease.shopease;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.beans.factory.annotation.Value;
 
 import com.shopease.shopease.entity.AppUser;
 import com.shopease.shopease.repository.AppUserRepository;
@@ -13,7 +13,7 @@ import com.shopease.shopease.repository.AppUserRepository;
 @Configuration
 public class AdminInitializer {
 
-    @Value("${SHOPEASE_ADMIN_PASSWORD}")
+    @Value("${shopease.admin.password}")
     private String adminPassword;
 
     @Bean
